@@ -6,7 +6,6 @@ const demos = [
   {
     title: "Every window, one shortcut away",
     description: "All your windows in one list, even from the same app.",
-    link: { href: "/guides/alt-tab-on-mac/", label: "How to Alt-Tab on Mac" },
     video: "window",
     speed: 1.25,
     background: "bg-gray-100",
@@ -21,7 +20,6 @@ const demos = [
   {
     title: "Search every window and tab",
     description: "Just type a title, URL or app name.",
-    link: { href: "/guides/search-open-tabs-on-mac/", label: "How to see all open tabs on Mac" },
     video: "search",
     background: "bg-gray-100",
   },
@@ -37,11 +35,6 @@ const appRequestUrl = `mailto:hello@tabtabapp.net?subject=${encodeURIComponent("
           {demo.title}
         </h2>
         <p class="mx-auto mt-3 max-w-2xl text-lg text-balance text-gray-500 md:text-xl">{demo.description}</p>
-        {demo.link && (
-          <a href={demo.link.href} class="mt-3 inline-block font-semibold text-accent-600 hover:text-accent-700">
-            {demo.link.label} →
-          </a>
-        )}
       </div>
       {/* The recordings have white edges; multiply lets the section background show through them.
           On mobile the video bleeds past the section padding to the screen edges. */}
