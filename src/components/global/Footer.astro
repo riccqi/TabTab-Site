@@ -1,10 +1,18 @@
 ---
 import { billing, lifetimeManageUrl } from "../../data/billing.mjs";
+import EmailSignup from "./EmailSignup.astro";
+
+interface Props {
+  emailSignup?: boolean;
+}
+
+const { emailSignup } = Astro.props;
 ---
 <footer class="bg-gradient-to-b from-white to-sky-100">
   <div
-    class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 items-center px-8 py-24">
-    <div class="grid grid-cols-2 lg:grid-cols-4 items-start gap-x-8 gap-y-24">
+    class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 items-center px-8 pt-14 pb-10">
+    {emailSignup && <EmailSignup />}
+    <div class="grid grid-cols-2 lg:grid-cols-4 items-start gap-x-8 gap-y-12">
       <a
         href="/"
         class="xl:col-span-1 text-black flex flex-col items-start gap-2">
@@ -62,7 +70,7 @@ import { billing, lifetimeManageUrl } from "../../data/billing.mjs";
             </li>
           </ul>
         </div>
-        <div class="mt-12 md:mt-0">
+        <div class="mt-8 md:mt-0">
           <h3 class="text-lg text-black font-medium tracking-tight">
             Resources
           </h3>
@@ -74,12 +82,17 @@ import { billing, lifetimeManageUrl } from "../../data/billing.mjs";
             </li>
             <li>
               <a href="/guides/search-open-tabs-on-mac/" class="hover:text-black">
-                Search open tabs on Mac
+                See all open tabs on Mac
+              </a>
+            </li>
+            <li>
+              <a href="/guides/alt-tab-on-mac/" class="hover:text-black">
+                How to Alt-Tab on Mac
               </a>
             </li>
           </ul>
         </div>
-        <div class="mt-12 md:mt-0">
+        <div class="mt-8 md:mt-0">
           <h3 class="text-lg text-black font-medium tracking-tight">
             Legal
           </h3>

@@ -1,9 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AppleLogo from "../components/AppleLogo.astro";
 import { downloadUrl, trialDays } from "../data/billing.mjs";
 
 const title = `Download TabTab for Mac | ${trialDays}-Day Free Trial`;
 const description = `Download TabTab and get ${trialDays} days of full access. No account or card required, and no automatic charge when the trial ends. Requires macOS 14 or later.`;
+
+const installSteps = [
+  "Open tabtab-latest.dmg from your Downloads folder.",
+  "Drag TabTab into Applications.",
+  `Open TabTab and start your ${trialDays}-day free trial.`,
+];
 
 const steps = [
   {
@@ -22,26 +29,61 @@ const steps = [
 ---
 <BaseLayout title={title} description={description}>
   <section aria-labelledby="download-heading" class="px-8 pt-16 pb-12 md:px-12 md:pt-24 text-center">
-    <div class="mx-auto max-w-2xl">
-      <h1 id="download-heading" class="text-4xl tracking-tight font-medium text-black md:text-6xl font-display">
-        Try TabTab free
-      </h1>
+    <h1 id="download-heading" class="mx-auto max-w-2xl text-4xl tracking-tight font-medium text-black md:text-6xl font-display">
+      Try TabTab free
+    </h1>
+    <div id="download-ready" class="mx-auto max-w-2xl">
       <p class="mt-4 text-xl text-gray-700">
         Find and switch to any window or tab on your Mac.
       </p>
       <a
-        class="mt-8 inline-flex items-center justify-center h-14 px-8 font-bold md:text-lg text-white whitespace-nowrap bg-black border-2 border-black rounded-button duration-200 hover:bg-transparent hover:text-black focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+        class="download-button mt-8 h-14 px-8 text-base md:text-lg"
         href={downloadUrl}
+        data-installer-link
       >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6 mr-2" fill="currentColor" aria-hidden="true">
-          <path d="M19.37 7.648c-.114.088-2.11 1.213-2.11 3.715 0 2.894 2.54 3.918 2.616 3.944-.011.062-.403 1.402-1.34 2.767-.834 1.201-1.706 2.4-3.032 2.4s-1.667-.77-3.198-.77c-1.492 0-2.022.796-3.235.796-1.214 0-2.06-1.112-3.033-2.477C4.911 16.42 4 13.93 4 11.566c0-3.791 2.465-5.802 4.891-5.802 1.29 0 2.364.847 3.173.847.77 0 1.972-.897 3.438-.897.556 0 2.553.05 3.867 1.934Zm-4.564-3.54c.607-.719 1.036-1.718 1.036-2.716 0-.138-.012-.279-.037-.392-.987.037-2.161.657-2.87 1.478-.555.632-1.074 1.63-1.074 2.643 0 .152.026.304.037.353.063.011.164.025.266.025.885 0 1.998-.593 2.642-1.39Z" />
-        </svg>
+        <AppleLogo class="w-6 h-6 mr-2" />
         Download for Mac
       </a>
       <p class="mt-4 text-sm text-gray-500">
         Requires macOS 14 or later.
       </p>
     </div>
+
+    <!-- Replaces the block above when a download button on another page led here. -->
+    <div id="download-started" class="mx-auto max-w-2xl" hidden>
+      <ol class="mx-auto mt-8 max-w-md space-y-4 text-left text-lg text-gray-700">
+        {installSteps.map((step, index) => (
+          <li class="flex gap-4">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-base font-bold text-white" aria-hidden="true">{index + 1}</span>
+            <span class="pt-0.5">{step}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 text-gray-600">
+        Didn't start? <a href={downloadUrl} data-installer-link class="font-semibold text-accent-500 hover:text-black">Download TabTab again</a>
+      </p>
+      <p class="mt-2 text-sm text-gray-500">
+        Requires macOS 14 or later.
+      </p>
+    </div>
+    <script is:inline>
+      // Runs before the page is drawn, so the first heading never flashes past.
+      (() => {
+        let source = null;
+        try {
+          source = sessionStorage.getItem("download-button");
+          sessionStorage.removeItem("download-button");
+        } catch {}
+        // Touch devices can report themselves as Macs; TabTab only runs on real ones.
+        const isMac = /^Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2;
+        if (source === null || !isMac) return;
+        document.getElementById("download-heading").textContent = "Your download is starting";
+        document.getElementById("download-ready").hidden = true;
+        const started = document.getElementById("download-started");
+        started.hidden = false;
+        started.dataset.source = source;
+      })();
+    </script>
   </section>
 
   <section aria-labelledby="trial-heading" class="px-8 pb-24 md:px-12">
@@ -63,3 +105,20 @@ const steps = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // @ts-ignore
+  const track = (method: string, source: string) => window.gtag('event', 'installer_download', { method, button_location: source });
+
+  const started = document.querySelector<HTMLElement>('#download-started');
+  const source = started?.dataset.source;
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-installer-link]');
+
+  links.forEach(link => link.addEventListener('click', () => track('manual', source ?? 'download_page')));
+
+  // The installer is sent as an attachment, so this page stays open.
+  if (source !== undefined && links[0]) {
+    track('automatic', source);
+    window.location.href = links[0].href;
+  }
+</script>

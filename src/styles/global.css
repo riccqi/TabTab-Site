@@ -18,7 +18,7 @@
   --color-accent-800: #004D80;
   --color-accent-900: #002E4D;
 
-  /* Corner radii shared with the nav bar: panels sit 15px around a 16px button. */
+  /* Corner radii: panels sit 15px around a 16px button. */
   --radius-button: 1rem;
   --radius-panel: 31px;
 
@@ -41,4 +41,42 @@
 
 :root {
   font-family: "Inter", sans-serif;
+}
+
+@layer components {
+  /* Capsule with light falling from the top. Size and spacing are set where it's used. */
+  .download-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-image: linear-gradient(to bottom, #5c5c5c, #121212);
+    color: #fff;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: filter 200ms;
+  }
+
+  .download-button:hover {
+    filter: brightness(1.2);
+  }
+
+  .download-button:focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 2px;
+  }
+
+  /* For dark backgrounds. */
+  .download-button-light {
+    background-image: linear-gradient(to bottom, #fff, #cfcfcf);
+    color: var(--color-black);
+  }
+
+  .download-button-light:hover {
+    filter: brightness(0.92);
+  }
+
+  .download-button-light:focus-visible {
+    outline-color: #fff;
+  }
 }

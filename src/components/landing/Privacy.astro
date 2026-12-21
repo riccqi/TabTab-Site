@@ -1,0 +1,72 @@
+---
+import { Image } from "astro:assets";
+import { supportedApps } from "../../data/supportedApps";
+
+// Decorative tabs, blurred so nobody can read them. Rows repeat so they run past both edges of wide screens.
+const rows = [
+  [
+    ["Safari", "Flights to Lisbon in May"],
+    ["Notion", "Salary review notes"],
+    ["Google Chrome", "Is it too late to learn piano"],
+    ["Figma", "Unannounced redesign"],
+    ["Google Chrome", "Engagement rings under budget"],
+    ["Terminal", "ssh production"],
+    ["Firefox", "Apartment listings nearby"],
+  ],
+  [
+    ["Cursor", "secret-project/main.ts"],
+    ["Brave", "How to quit a job politely"],
+    ["Preview", "Tax return final.pdf"],
+    ["Safari", "Online banking"],
+    ["Xcode", "SideProject.swift"],
+    ["Google Chrome", "Inbox, 4,312 unread"],
+    ["Finder", "Surprise party plans"],
+  ],
+  [
+    ["Microsoft Edge", "Why does my knee click"],
+    ["Visual Studio Code", "launch-plan.md"],
+    ["Dia", "Birthday gifts for mum"],
+    ["Notion", "Things to tell my therapist"],
+    ["Safari", "Karaoke bars open now"],
+    ["Preview", "Offer letter.pdf"],
+    ["Google Chrome", "Best excuses for being late"],
+  ],
+].map((row) => row.map(([name, title]) => {
+  const app = supportedApps.find((app) => app.name === name);
+  if (!app) throw new Error(`Unknown app: ${name}`);
+  return { title, logo: app.logo };
+}));
+---
+<section class="overflow-hidden bg-black py-12 md:py-14">
+  <div class="mx-auto max-w-3xl px-8 text-center">
+    <svg viewBox="4 2 16 19.5" fill="none" class="mx-auto mb-4 h-12 text-white md:h-14" aria-hidden="true">
+      <path d="M8 11V7.5a4 4 0 0 1 8 0V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+      <rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="currentColor"></rect>
+    </svg>
+    <h2 class="font-display text-3xl font-medium tracking-tight text-balance text-white md:text-[2.5rem] md:leading-tight">
+      Private by design
+    </h2>
+    <p class="mx-auto mt-3 max-w-xl text-lg text-balance text-gray-400">
+      <span class="md:block">We never see your windows or tabs.</span>{" "}
+      <span class="md:block">No account and no screen recording needed.</span>
+    </p>
+    <a href="/privacy/" class="mt-3 inline-block font-semibold text-accent-400 hover:text-accent-300">
+      Read the privacy policy →
+    </a>
+  </div>
+
+  <div class="mt-8 select-none" aria-hidden="true">
+    <div class="flex flex-col items-center gap-3 md:gap-4">
+      {rows.map((row, index) => (
+        <div class:list={["flex gap-3 md:gap-4", index === 1 && "-translate-x-16"]}>
+          {[...row, ...row].map((tab) => (
+            <div class="flex shrink-0 items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 md:px-5 md:py-4">
+              <Image src={tab.logo} alt="" width={28} densities={[1, 2]} format="webp" loading="lazy" class="h-7 w-7 rounded-[0.45rem] object-contain" />
+              <span class="whitespace-nowrap font-medium text-white/80 blur-[6px]">{tab.title}</span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

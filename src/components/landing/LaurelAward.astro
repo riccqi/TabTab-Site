@@ -1,0 +1,31 @@
+---
+interface Props {
+  title: string;
+  detail: string;
+  href: string;
+}
+
+const { title, detail, href } = Astro.props;
+
+// Pairs of leaves along an arc, from the foot of the branch to its tip.
+const leaves = [-56, -36, -16, 4, 24, 44].flatMap(angle =>
+  [{ offset: 4, splay: -32 }, { offset: -4.5, splay: 38 }].map(({ offset, splay }) => {
+    const radians = (angle * Math.PI) / 180;
+    const radius = 33 + offset;
+    const x = (42 - radius * Math.cos(radians)).toFixed(1);
+    const y = (38 - radius * Math.sin(radians)).toFixed(1);
+    return `translate(${x} ${y}) rotate(${angle + splay})`;
+  })
+);
+---
+<a href={href} target="_blank" rel="noopener" class="inline-flex items-center gap-1 sm:gap-2 whitespace-nowrap transition-transform duration-300 ease-out motion-safe:hover:scale-105">
+  {["", "-scale-x-100 order-last"].map(side => (
+    <svg viewBox="0 0 34 76" class:list={["h-8 sm:h-10 w-auto shrink-0 text-gray-400", side]} fill="currentColor" aria-hidden="true">
+      {leaves.map(transform => <ellipse rx="2.6" ry="5.6" transform={transform} />)}
+    </svg>
+  ))}
+  <span class="text-center leading-none">
+    <span class="block text-[clamp(0.5625rem,2.8vw,0.6875rem)] sm:text-[0.8125rem] font-black uppercase tracking-[0.06em] text-black">{title}</span>
+    <span class="block mt-1 text-[0.6875rem] sm:text-xs sm:leading-none text-gray-500">{detail}</span>
+  </span>
+</a>

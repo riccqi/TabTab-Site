@@ -9,9 +9,11 @@ interface Props {
   socialImage?: string | null;
   ogType?: "website" | "article";
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  /** Show the email signup in the footer. */
+  emailSignup?: boolean;
 }
 
-const { title, description, socialImage, ogType, structuredData } = Astro.props;
+const { title, description, socialImage, ogType, structuredData, emailSignup } = Astro.props;
 ---
 <html
   lang="en"
@@ -29,6 +31,6 @@ const { title, description, socialImage, ogType, structuredData } = Astro.props;
   <body class="bg-white flex flex-col min-h-svh">
     <Navigation/>
     <main class="grow"><slot /></main>
-    <Footer/>
+    <Footer emailSignup={emailSignup} />
   </body>
 </html>

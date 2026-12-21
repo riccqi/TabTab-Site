@@ -29,8 +29,8 @@ const visibleText = html => html
 
 const knownHosts = new Set([
   "tabtabapp.net", "github.com", "app.lemonsqueezy.com", "unpkg.com", "www.googletagmanager.com",
-  "x.com", "www.youtube.com", "discord.gg", "www.producthunt.com", "api.producthunt.com", "alt-tab.app",
-  "challenges.cloudflare.com", "www.linkedin.com", "www.cloudflare.com", "telemetrydeck.com", "support.apple.com",
+  "x.com", "www.youtube.com", "discord.gg", "www.producthunt.com", "alt-tab.app",
+  "challenges.cloudflare.com", "www.linkedin.com", "www.cloudflare.com", "telemetrydeck.com", "support.apple.com", "support.google.com",
   "updates.tabtabapp.net", // the existing public email-signup form
 ]);
 for (const link of [...Object.values(billing.checkout), billing.portalUrl]) if (link) knownHosts.add(new URL(link).hostname);
@@ -132,7 +132,7 @@ for (const [route, html] of pages) {
   if (route !== "/download/" && html.includes(`href="${downloadUrl}"`)) failures.push(`${route}: links straight to the installer instead of /download/`);
 }
 const home = pages.get("/");
-if (home && !/href="\/download\/"[^>]*>\s*Try for Free/.test(home)) failures.push('/: primary action must be "Try for Free" leading to /download/');
+if (home && !/href="\/download\/"[^>]*data-download-button="hero"[^>]*>(?:(?!<\/a>)[\s\S])*Download for Mac/.test(home)) failures.push('/: primary action must be "Download for Mac" leading to /download/');
 const privacy = visibleText(pages.get("/privacy/") ?? "");
 for (const required of ["license key", "activation identifier", "device label", "Polar", "Lemon Squeezy", "does not subscribe you to updates"]) {
   if (!privacy.includes(required)) failures.push(`/privacy/: missing license disclosure "${required}"`);

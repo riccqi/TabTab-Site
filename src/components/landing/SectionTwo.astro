@@ -1,176 +1,95 @@
 ---
 import { Image } from "astro:assets";
 import { supportedApps } from "../../data/supportedApps";
+
+const demos = [
+  {
+    title: "Every window, one shortcut away",
+    description: "All your windows in one list, even from the same app.",
+    link: { href: "/guides/alt-tab-on-mac/", label: "How to Alt-Tab on Mac" },
+    video: "window",
+    speed: 1.25,
+    background: "bg-gray-100",
+  },
+  {
+    title: "Stop hunting for tabs",
+    description: "A tab manager for your whole Mac. No extensions needed.",
+    video: "tabs",
+    speed: 1.25,
+    showApps: true,
+  },
+  {
+    title: "Search every window and tab",
+    description: "Just type a title, URL or app name.",
+    link: { href: "/guides/search-open-tabs-on-mac/", label: "How to see all open tabs on Mac" },
+    video: "search",
+    background: "bg-gray-100",
+  },
+];
+
+const appRequestUrl = `mailto:hello@tabtabapp.net?subject=${encodeURIComponent("App request for TabTab")}&body=${encodeURIComponent("Hi, I'd like TabTab to support tabs in this app:\n\n")}`;
 ---
-<section>
-  <div
-    class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 items-center px-8 pb-16 scroll-mt-20">
-      
-    <!-- First section -->
-    <div
-      class="grid grid-cols-1 gap-12 mt-6 items-center list-none lg:grid-cols-5 lg:gap-8">
-      <div class="text-center lg:text-left lg:col-span-2">
-        <div>
-
-                  <!-- Section icon -->
-    <div class="flex justify-center lg:justify-start mb-6">
-      <div class="bg-gradient-to-br from-blue-300 to-blue-500 rounded-2xl p-3.5">
-        <img src="/symbols/macwindow.on.rectangle.svg" alt="Mac window icon" class="w-7 h-7 filter brightness-0 invert">
-      </div>
-    </div>
-          <h2
-            class="text-3xl tracking-tight font-medium text-black md:text-4xl font-display">
-            Effortless windows switching
-          </h2>
-          <p class="text-base mt-4 text-gray-500">
-            Simple and fast.
-            Multiple windows from the same app? No problem.
-            Identify and switch between them easily.  
-          </p>
-        </div>
-      </div>
-      <div
-        class="lg:col-span-3 aspect-[5/3] w-full max-w-[800px] mx-auto rounded-xl overflow-hidden shadow-xl">
-        <video
-          data-lazy-video
-          autoplay
-          loop
-          muted
-          playsinline
-          preload="none"
-          poster="/window-poster.webp"
-          width="1280"
-          height="768"
-          class="w-full h-full object-cover"
-        >
-          <source data-src="/window.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-    </div>
-
-    <!-- Divider -->
-    <hr class="my-12 border-gray-200">
-
-    <!-- Second section (updated with video) -->
-    <div
-      class="grid grid-cols-1 gap-12 mt-6 items-center list-none lg:grid-cols-5 lg:gap-8">
-      <div class="text-center lg:text-left lg:col-span-2">
-        <div>
-                  <!-- Section icon -->
-    <div class="flex justify-center lg:justify-start mb-6">
-      <div class="bg-gradient-to-br from-orange-200 to-orange-400 rounded-2xl p-3.5">
-        <img src="/symbols/rectangle.grid.1x2.fill.svg" alt="Tab icon" class="w-7 h-7 filter brightness-0 invert">
-      </div>
-    </div>
-          <h2
-            class="text-3xl tracking-tight font-medium text-black md:text-4xl font-display">
-            Tabs tracked automatically, ready when you need them
-          </h2>
-          <p class="text-base mt-4 text-gray-500">
-            Some say this is a gamechanger for their workflow. 
-            <br>
-            Finding the right tab shouldn’t mean digging through cluttered app interfaces. Whether you’re browsing, coding, or designing, TabTab brings your tabs together. Sort by recency or alphabetically, and group tabs by window or app to suit your workflow.
-            <br>
-            <strong>No browser extensions or plugins required.</strong>
-          </p>
-        </div>
-      </div>
-      <div
-        class="lg:col-span-3 aspect-[5/3] w-full max-w-[800px] mx-auto rounded-xl overflow-hidden shadow-xl">
-        <video
-          data-lazy-video
-          autoplay
-          loop
-          muted
-          playsinline
-          preload="none"
-          poster="/tabs-poster.webp"
-          width="1280"
-          height="768"
-          class="w-full h-full object-cover"
-        >
-          <source data-src="/tabs.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-    </div>
-
-    <!-- Apps with tab management support section -->
-    <div class="mx-auto pt-12 lg:py-16">
-      <h2 class="text-xl font-medium text-center mb-8">Apps with tab tracking</h2>
-      
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
-        {supportedApps.map((app) => (
-          <div class="flex flex-col items-center">
-            <Image
-              alt={`${app.name} logo`}
-              src={app.logo}
-              width={64}
-              densities={[1, 2]}
-              format="webp"
-              quality={85}
-              loading="lazy"
-              decoding="async"
-              class:list={["w-16 h-16 object-contain", app.logoPadding]}
-            />
-            <p class="mt-2 text-sm text-center">{app.name}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- Divider -->
-    <hr class="my-12 border-gray-200">
-
-    <!-- Third section (updated with video) -->
-    <div
-      class="grid grid-cols-1 gap-12 mt-6 items-center list-none lg:grid-cols-5 lg:gap-8">
-      <div class="text-center lg:text-left lg:col-span-2">
-        <div>
-
-                  <!-- Section icon -->
-    <div class="flex justify-center lg:justify-start mb-6">
-      <div class="bg-gradient-to-br from-slate-600 to-slate-900 rounded-2xl p-3.5">
-        <img src="/symbols/magnifyingglass.svg" alt="Search icon" class="w-7 h-7 filter brightness-0 invert">
-      </div>
-    </div>
-          <h2
-            class="text-3xl tracking-tight font-medium text-black md:text-4xl font-display">
-            Powerful search
-          </h2>
-          <p class="text-base mt-4 text-gray-500">
-            When you have many windows or tabs open, searching makes everything faster. TabTab lets you find what you need by URL, tab title, app name, and more — making your workflow super efficient.
-          </p>
-          <a
-            href="/guides/search-open-tabs-on-mac/"
-            class="mt-5 inline-flex items-center font-semibold text-accent-600 hover:text-accent-700"
-          >
-            Learn how to search open tabs on Mac →
+<div id="features" class="scroll-mt-16">
+  {demos.map((demo) => (
+    <section class:list={["px-8 py-12 md:px-12 md:py-14", demo.background]}>
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="font-display text-3xl font-medium tracking-tight text-balance text-black md:text-[2.5rem] md:leading-tight">
+          {demo.title}
+        </h2>
+        <p class="mx-auto mt-3 max-w-2xl text-lg text-balance text-gray-500 md:text-xl">{demo.description}</p>
+        {demo.link && (
+          <a href={demo.link.href} class="mt-3 inline-block font-semibold text-accent-600 hover:text-accent-700">
+            {demo.link.label} →
           </a>
+        )}
+      </div>
+      {/* The recordings have white edges; multiply lets the section background show through them. */}
+      <video
+        data-lazy-video
+        data-speed={demo.speed}
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="none"
+        poster={`/${demo.video}-poster.webp`}
+        width="1280"
+        height="768"
+        class="mx-auto mt-6 aspect-[5/3] w-full max-w-5xl object-cover mix-blend-multiply md:mt-8"
+      >
+        <source data-src={`/${demo.video}.mp4`} type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      {demo.showApps && (
+        <div class="mx-auto mt-10 max-w-5xl">
+          <h3 class="text-center text-xl font-medium">Apps with tab tracking</h3>
+          <p class="mt-1 mb-6 text-center text-gray-500">
+            Don’t see your app?{" "}
+            <a href={appRequestUrl} class="font-semibold text-accent-600 hover:text-accent-700">Request it</a>
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+            {supportedApps.map((app) => (
+              <div class="flex flex-col items-center">
+                <Image
+                  alt={`${app.name} logo`}
+                  src={app.logo}
+                  width={64}
+                  densities={[1, 2]}
+                  format="webp"
+                  quality={85}
+                  loading="lazy"
+                  decoding="async"
+                  class:list={["w-16 h-16 object-contain", app.logoPadding]}
+                />
+                <p class="mt-2 text-sm text-center">{app.name}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-      <div
-        class="lg:col-span-3 aspect-[5/3] w-full max-w-[800px] mx-auto rounded-xl overflow-hidden shadow-xl">
-        <video
-          data-lazy-video
-          autoplay
-          loop
-          muted
-          playsinline
-          preload="none"
-          poster="/search-poster.webp"
-          width="1280"
-          height="768"
-          class="w-full h-full object-cover"
-        >
-          <source data-src="/search.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-    </div>
-  </div>
-</section>
+      )}
+    </section>
+  ))}
+</div>
 
 <script>
   const lazyVideos = document.querySelectorAll<HTMLVideoElement>("video[data-lazy-video]");
@@ -183,6 +102,8 @@ import { supportedApps } from "../../data/supportedApps";
     });
 
     video.dataset.loaded = "true";
+    // load() resets the playback rate to the default one, so set that.
+    video.defaultPlaybackRate = Number(video.dataset.speed ?? 1);
     video.load();
     void video.play().catch(() => {});
   };

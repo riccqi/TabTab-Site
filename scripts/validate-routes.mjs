@@ -4,6 +4,7 @@ const routes = [
   ["/", "dist/index.html"],
   ["/download/", "dist/download/index.html"],
   ["/compare/alttab/", "dist/compare/alttab/index.html"],
+  ["/guides/alt-tab-on-mac/", "dist/guides/alt-tab-on-mac/index.html"],
   ["/guides/search-open-tabs-on-mac/", "dist/guides/search-open-tabs-on-mac/index.html"],
   ["/press/", "dist/press/index.html"],
   ["/pricing/", "dist/pricing/index.html"],

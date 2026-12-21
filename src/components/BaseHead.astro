@@ -10,8 +10,8 @@ interface Props {
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const defaultTitle = "TabTab: Search & Switch Windows and Tabs on Mac";
-const defaultDescription = `Search and switch between Mac windows and browser tabs by title, URL, or app name. Try TabTab free for ${trialDays} days, then choose from ${planPriceSummary}.`;
+const defaultTitle = "TabTab: Tab Manager and Window Switcher for Mac";
+const defaultDescription = `A tab manager and window switcher for Mac. Find any window or browser tab by title, URL, or app name. Try TabTab free for ${trialDays} days, then choose from ${planPriceSummary}.`;
 const {
   title = defaultTitle,
   description = defaultDescription,
@@ -68,6 +68,21 @@ const resolvedStructuredData = structuredData ?? (Astro.url.pathname === "/" ? [
 
   // @ts-ignore
   gtag('config', 'G-P4PBQ5VZC9');
+  // @ts-ignore
+  window.gtag = gtag;
+
+  // A download button leads to /download/, which starts the installer on arrival.
+  // The button's place is passed along so that page knows it was asked to, and by which one.
+  document.addEventListener('click', event => {
+    const button = (event.target as Element | null)?.closest?.<HTMLElement>('[data-download-button]');
+    if (!button) return;
+    const location = button.dataset.downloadButton ?? '';
+    // @ts-ignore
+    gtag('event', 'download_button_click', { button_location: location });
+    // A new tab or window doesn't share this storage, so there the visitor uses the page's own button.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    try { sessionStorage.setItem('download-button', location); } catch {}
+  });
 </script>
 
 <title>{title}</title>

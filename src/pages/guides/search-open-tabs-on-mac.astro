@@ -5,8 +5,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import DownloadCta from "../../components/global/DownloadCta.astro";
 import { trialDays } from "../../data/billing.mjs";
 
-const title = "How to Search All Open Tabs on Mac | TabTab";
-const description = "Learn how to search open browser, editor, Finder, and app tabs on a Mac by title, URL, window name, or app name from one keyboard-first switcher.";
+const title = "How to See All Open Tabs on Mac (and Search Them)";
+const description = "See all open tabs on your Mac: use Tab Overview in Safari, Tab Search in Chrome, or one searchable list of the tabs in all your browsers and apps.";
 const siteUrl = Astro.site ?? new URL("https://tabtabapp.net");
 const pageUrl = new URL("/guides/search-open-tabs-on-mac/", siteUrl).href;
 const imageUrl = new URL("/og-image.png", siteUrl).href;
@@ -17,7 +17,7 @@ const structuredData = {
   description,
   image: imageUrl,
   datePublished: "2026-08-15",
-  dateModified: "2026-09-06",
+  dateModified: "2026-12-21",
   mainEntityOfPage: pageUrl,
   author: {
     "@type": "Person",
@@ -30,7 +30,7 @@ const structuredData = {
   },
   about: {
     "@type": "Thing",
-    name: "Searching open tabs on macOS",
+    name: "Seeing and searching open tabs on macOS",
   },
 };
 
@@ -47,10 +47,10 @@ const structuredData = {
     <div class="mx-auto max-w-6xl px-8 py-20 md:px-12 md:py-28">
       <header class="mx-auto max-w-4xl">
         <h1 class="text-5xl font-medium leading-[1.04] tracking-tight text-black font-display md:text-6xl">
-          How to search all open tabs on Mac
+          How to see all open tabs on Mac
         </h1>
         <p class="mt-7 max-w-3xl text-lg leading-8 text-gray-600">
-          macOS can switch apps with the default Command + Tab shortcut and cycle through an app's windows with Command + Backtick, but it cannot search tabs across browsers, editors, Finder, and other apps. TabTab puts app names, window titles, tab titles, and URLs in one search.
+          In Safari, press Shift + Command + \ to see the tabs in the current window. In Chrome, press Command + Shift + A to list and search your open tabs. macOS has no built-in view of the tabs in every browser and app, so for that you need a tab manager such as TabTab.
         </p>
       </header>
 
@@ -65,10 +65,27 @@ const structuredData = {
       </figure>
 
       <section class="mx-auto mt-16 max-w-4xl">
-        <h2 class="text-3xl font-medium tracking-tight text-black font-display md:text-4xl">Search open tabs from one shortcut</h2>
+        <h2 class="text-3xl font-medium tracking-tight text-black font-display md:text-4xl">See all open tabs in one browser</h2>
+        <div class="mt-6 max-w-3xl text-lg leading-8 text-gray-600">
+          <h3 class="text-xl font-semibold text-black font-display">Safari</h3>
+          <p class="mt-2">
+            Press <strong class="text-black">Shift + Command + \</strong>, or choose View, then Tab Overview. Safari shows the current window's tabs as thumbnails, and you can type to filter them. If your tabs are spread over several windows, choose Window, then Merge All Windows first. Apple lists more <a class="text-accent-600 hover:text-accent-700" href="https://support.apple.com/guide/safari/keyboard-shortcuts-and-gestures-cpsh003/mac" target="_blank" rel="noopener noreferrer">Safari shortcuts</a>.
+          </p>
+          <h3 class="mt-7 text-xl font-semibold text-black font-display">Google Chrome</h3>
+          <p class="mt-2">
+            Press <strong class="text-black">Command + Shift + A</strong> to open Tab Search, then type part of a tab's name. You can also type <code>@tabs</code> in the address bar and press Tab. Google explains both in its <a class="text-accent-600 hover:text-accent-700" href="https://support.google.com/chrome/answer/2391819?co=GENIE.Platform%3DDesktop" target="_blank" rel="noopener noreferrer">guide to managing tabs</a>.
+          </p>
+          <p class="mt-7">
+            These work well if you use one browser. They don't cover tabs in your other browsers, code editor, or Finder.
+          </p>
+        </div>
+      </section>
+
+      <section class="mx-auto mt-20 max-w-4xl">
+        <h2 class="text-3xl font-medium tracking-tight text-black font-display md:text-4xl">See and search tabs from every app</h2>
         <div class="mt-6 max-w-3xl text-lg leading-8 text-gray-600">
           <p>
-            Open TabTab from any app and type what you remember. Search for a website, document, repository, URL, window title, or app name. Choose a result to switch directly to that window or tab.
+            TabTab is a tab manager for your whole Mac. It lists the open tabs and windows from supported apps together. Open it from any app and type what you remember. Search for a website, document, repository, URL, window title, or app name. Choose a result to switch directly to that window or tab.
           </p>
           <p class="mt-4">
             TabTab tracks tabs in supported apps, so you do not have to switch to a browser or editor first and search again there.
@@ -83,7 +100,7 @@ const structuredData = {
         <div class="max-w-3xl text-lg leading-8 text-gray-600">
           <h2 class="text-3xl font-medium tracking-tight text-black font-display md:text-4xl">Why Command + Tab cannot search tabs</h2>
           <p class="mt-5">
-            Command + Tab shows each running app once. Ten Safari tabs still appear as one Safari icon. Command + Backtick cycles through windows in the current app. Neither shortcut searches individual browser or editor tabs.
+            Command + Tab shows each running app once. Ten Safari tabs still appear as one Safari icon. Command + Backtick cycles through windows in the current app. Neither shortcut searches individual browser or editor tabs. Read <a class="text-accent-600 hover:text-accent-700" href="/guides/alt-tab-on-mac/">how to Alt-Tab on Mac</a> for every built-in way to switch windows.
           </p>
           <p class="mt-3">
             Apple's <a class="text-accent-600 hover:text-accent-700" href="https://support.apple.com/guide/mac-help/work-with-app-windows-mchlp2469/mac" target="_blank" rel="noopener noreferrer">window-switching guide</a> covers the built-in shortcuts. TabTab adds a searchable view of supported windows and tabs.
@@ -92,7 +109,7 @@ const structuredData = {
         <div class="max-w-3xl text-lg leading-8 text-gray-600">
           <h2 class="text-3xl font-medium tracking-tight text-black font-display md:text-4xl">Start searching</h2>
           <ol class="mt-5 list-decimal space-y-4 pl-6">
-            <li><a class="text-accent-600 hover:text-accent-700" href="/download/">Download TabTab</a> and open it on a Mac running macOS 14 or later.</li>
+            <li><a class="text-accent-600 hover:text-accent-700" href="/download/" data-download-button="guide">Download TabTab</a> and open it on a Mac running macOS 14 or later.</li>
             <li>Follow the setup prompts and grant the requested Accessibility access so TabTab can track and switch windows and tabs.</li>
             <li>Choose a keyboard shortcut in TabTab's settings. Use a combination that does not conflict with shortcuts you already use.</li>
             <li>Open a few tabs in a supported app. Invoke TabTab, type part of a tab's title or URL, select the result, and press Enter.</li>
@@ -138,9 +155,7 @@ const structuredData = {
           <p class="mt-6">
             Support depends on how each app exposes its tabs to macOS. Check the <a class="text-accent-600 hover:text-accent-700" href="/#faq">TabTab FAQ</a> for the current list.
           </p>
-          <h3 class="mt-10 text-xl font-semibold text-black font-display">Can macOS search every open browser tab by itself?</h3>
-          <p class="mt-2">Some browsers, such as Chrome, include their own tab search within the app. macOS does not have one built-in search across tabs from multiple browsers and apps at the OS level.</p>
-          <h3 class="mt-7 text-xl font-semibold text-black font-display">Search or window previews?</h3>
+          <h3 class="mt-10 text-xl font-semibold text-black font-display">Search or window previews?</h3>
           <p class="mt-2">
             Search is useful when you remember a title, URL, or app. Window previews are useful when you recognize a window by sight. Read <a class="text-accent-600 hover:text-accent-700" href="/compare/alttab/">TabTab vs AltTab</a> for a closer comparison.
           </p>

@@ -1,0 +1,165 @@
+---
+import TabTabScreenshot from "../../components/TabTabScreenshot.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DownloadCta from "../../components/global/DownloadCta.astro";
+import { trialDays } from "../../data/billing.mjs";
+
+const title = "How to Alt-Tab on Mac: Switch Windows and Tabs";
+const description = "The Mac version of Alt-Tab is Command + Tab, but it switches apps, not windows. Learn every built-in shortcut, and how to switch between all windows and tabs.";
+const siteUrl = Astro.site ?? new URL("https://tabtabapp.net");
+const pageUrl = new URL("/guides/alt-tab-on-mac/", siteUrl).href;
+const imageUrl = new URL("/og-image.png", siteUrl).href;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: title,
+  description,
+  image: imageUrl,
+  datePublished: "2026-12-21",
+  dateModified: "2026-12-21",
+  mainEntityOfPage: pageUrl,
+  author: {
+    "@type": "Person",
+    name: "Richard Qi",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "TabTab",
+    url: new URL("/", siteUrl).href,
+  },
+  about: {
+    "@type": "Thing",
+    name: "Switching between windows on macOS",
+  },
+};
+
+const shortcuts = [
+  ["Switch to another app", "Command + Tab"],
+  ["Switch between windows of the same app", "Command + ` (the key above Tab)"],
+  ["Go back through those windows", "Shift + Command + `"],
+  ["See all open windows (Mission Control)", "Control + Up Arrow"],
+  ["See all windows of the current app (App Exposé)", "Control + Down Arrow"],
+];
+
+const heading = "text-3xl font-medium tracking-tight text-black font-display md:text-4xl";
+const link = "text-accent-600 hover:text-accent-700";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  socialImage="/og-image.png"
+  ogType="article"
+  structuredData={structuredData}
+>
+  <article class="bg-white">
+    <div class="mx-auto max-w-6xl px-8 py-20 md:px-12 md:py-28">
+      <header class="mx-auto max-w-4xl">
+        <h1 class="text-5xl font-medium leading-[1.04] tracking-tight text-black font-display md:text-6xl">
+          How to Alt-Tab on Mac
+        </h1>
+        <p class="mt-7 max-w-3xl text-lg leading-8 text-gray-600">
+          On a Mac, press <strong class="text-black">Command + Tab</strong> instead of Alt + Tab. It switches between apps, not windows. To switch between windows of the same app, press <strong class="text-black">Command + `</strong>, the key above Tab. To switch between every window the way Windows does, you need an app such as TabTab or AltTab.
+        </p>
+      </header>
+
+      <section class="mx-auto mt-16 max-w-4xl">
+        <h2 class={heading}>Mac shortcuts for switching windows</h2>
+        <div class="mt-8 overflow-x-auto rounded-panel border border-gray-200">
+          <table class="w-full border-collapse text-left text-base">
+            <thead class="border-b border-gray-300 text-black">
+              <tr>
+                <th class="px-5 py-4 font-semibold">What you want to do</th>
+                <th class="px-5 py-4 font-semibold">Shortcut</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              {shortcuts.map(([action, keys]) => (
+                <tr class="align-top">
+                  <td class="px-5 py-4 text-gray-600">{action}</td>
+                  <td class="px-5 py-4 font-medium text-black">{keys}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-6 max-w-3xl text-lg leading-8 text-gray-600">
+          On a trackpad, swipe up with three fingers to open Mission Control. Apple covers these in its guides to <a class={link} href="https://support.apple.com/guide/mac-help/work-with-app-windows-mchlp2469/mac" target="_blank" rel="noopener noreferrer">app windows</a> and <a class={link} href="https://support.apple.com/en-us/102650" target="_blank" rel="noopener noreferrer">keyboard shortcuts</a>.
+        </p>
+      </section>
+
+      <section class="mx-auto mt-20 max-w-4xl space-y-12">
+        <div class="max-w-3xl text-lg leading-8 text-gray-600">
+          <h2 class={heading}>How to use Command + Tab</h2>
+          <ol class="mt-5 list-decimal space-y-4 pl-6">
+            <li>Hold <strong class="text-black">Command</strong> and press <strong class="text-black">Tab</strong> once. A row of your open apps appears.</li>
+            <li>Keep holding Command. Press Tab again, or use the Left and Right Arrow keys, to choose an app.</li>
+            <li>Let go of Command to switch to it. To stay where you are, press Escape first.</li>
+          </ol>
+          <p class="mt-5">
+            For a quick jump between two apps, press Command + Tab and let go. It takes you to the last app you used.
+          </p>
+        </div>
+        <div class="max-w-3xl text-lg leading-8 text-gray-600">
+          <h2 class={heading}>Why it feels different from Alt + Tab on Windows</h2>
+          <p class="mt-5">
+            Windows shows each open window. A Mac shows each open app once. If you have three Chrome windows, Command + Tab shows one Chrome icon, so you choose Chrome first and then press Command + ` until the right window appears.
+          </p>
+          <p class="mt-3">
+            Neither shortcut knows about tabs. A page in the ninth tab of your second window still takes a few more steps to find.
+          </p>
+        </div>
+      </section>
+
+      <section class="mx-auto mt-20 max-w-4xl">
+        <h2 class={heading}>Switch between all windows and tabs with TabTab</h2>
+        <div class="mt-6 max-w-3xl text-lg leading-8 text-gray-600">
+          <p>
+            TabTab works like Alt + Tab, but lists every window and the tabs inside your browsers, code editor and other <a class={link} href="/#faq">supported apps</a>. It can take over Command + Tab, or use Option + Tab, which is in the same place as Alt + Tab on a Windows keyboard.
+          </p>
+          <ol class="mt-5 list-decimal space-y-4 pl-6">
+            <li><a class={link} href="/download/" data-download-button="guide">Download TabTab</a> and open it on a Mac running macOS 14 or later.</li>
+            <li>Follow the setup prompts and allow Accessibility access, which TabTab needs to see and switch windows.</li>
+            <li>Choose your shortcut in TabTab's settings.</li>
+            <li>Open TabTab and pick a window or tab, or type part of its title or address to find it.</li>
+          </ol>
+        </div>
+        <figure class="mt-10 max-w-3xl">
+          <TabTabScreenshot
+            alt="TabTab listing open windows and tabs from several Mac apps in one switcher"
+            class="h-auto w-full rounded-2xl border border-gray-200"
+          />
+          <figcaption class="mt-3 text-sm text-gray-500">
+            TabTab lists windows and tabs together.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="mx-auto mt-20 max-w-4xl">
+        <h2 class={heading}>Other ways to get Alt-Tab on a Mac</h2>
+        <div class="mt-6 max-w-3xl text-lg leading-8 text-gray-600">
+          <p>
+            <a class={link} href="https://alt-tab.app/" target="_blank" rel="noopener noreferrer">AltTab</a> is a free, open-source app that shows live previews of your windows. It's a good choice if you only need windows and like to recognize them by sight. It doesn't search tabs. See <a class={link} href="/compare/alttab/">TabTab vs AltTab</a> for the full comparison.
+          </p>
+          <p class="mt-4">
+            If tabs are your main problem, read <a class={link} href="/guides/search-open-tabs-on-mac/">how to see all open tabs on Mac</a>. It covers what Safari and Chrome can already do.
+          </p>
+        </div>
+      </section>
+
+      <section class="mx-auto mt-20 max-w-4xl">
+        <h2 class={heading}>Common questions</h2>
+        <div class="mt-6 max-w-3xl text-lg leading-8 text-gray-600">
+          <h3 class="text-xl font-semibold text-black font-display">Is there an Alt key on a Mac?</h3>
+          <p class="mt-2">Yes. It's called Option, and it's marked ⌥. Option + Tab doesn't switch windows by default, so apps like TabTab can use it.</p>
+          <h3 class="mt-7 text-xl font-semibold text-black font-display">How do I see all open windows on a Mac?</h3>
+          <p class="mt-2">Press Control + Up Arrow to open Mission Control. To see only the current app's windows, press Control + Down Arrow.</p>
+          <h3 class="mt-7 text-xl font-semibold text-black font-display">Can I change what Command + Tab does?</h3>
+          <p class="mt-2">Not in macOS settings alone. An app such as TabTab can replace the standard app switcher with a list of windows and tabs.</p>
+        </div>
+      </section>
+
+      <DownloadCta standalone={false} title="Alt-Tab for every window and tab" description={`Try TabTab free for ${trialDays} days. Supports Intel and Apple Silicon Macs running macOS 14 or later.`} />
+    </div>
+  </article>
+</BaseLayout>

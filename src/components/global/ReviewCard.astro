@@ -1,0 +1,64 @@
+---
+import { reviews, sourceIcons, type Review } from "../../data/reviews";
+
+interface Props {
+  review: Review;
+  /** Smaller type and photo, for narrow columns. */
+  compact?: boolean;
+}
+
+const { review, compact = false }: Props = Astro.props;
+
+// Monogram tints for reviewers without a photo.
+const gradients = [
+  ["#8ccc9e", "#4d9e6b"],
+  ["#ffb873", "#ed853d"],
+  ["#fa9eb3", "#db6685"],
+  ["#c29eeb", "#8f6bcc"],
+  ["#80ccdb", "#4299b3"],
+  ["#facf6b", "#e0a833"],
+  ["#a8b5d9", "#7a87b8"],
+];
+const withoutPhoto = reviews.filter((review) => !review.avatar);
+const initials = (name: string) => name.split(" ").map((word) => word.charAt(0)).join("").slice(0, 2);
+const avatarSize = compact ? "h-9 w-9 text-sm" : "h-11 w-11";
+---
+
+<figure class:list={["mb-5 break-inside-avoid rounded-panel bg-gray-100", compact ? "p-5 text-sm" : "p-6"]}>
+  <figcaption class="flex items-center gap-3">
+    {review.avatar ? (
+      <img
+        src={review.avatar}
+        alt=""
+        width="44"
+        height="44"
+        loading="lazy"
+        class:list={["shrink-0 rounded-full bg-gray-200 object-cover", avatarSize]}
+      >
+    ) : (
+      <span
+        class:list={["flex shrink-0 items-center justify-center rounded-full font-bold text-white", avatarSize]}
+        style={`background: linear-gradient(${gradients[withoutPhoto.indexOf(review) % gradients.length].join(", ")})`}
+        aria-hidden="true"
+      >
+        {initials(review.name)}
+      </span>
+    )}
+    <span class="min-w-0 flex-1 truncate font-display font-semibold text-black">
+      {review.href ? (
+        <a href={review.href} target="_blank" rel="noopener noreferrer" class="hover:text-accent-500">{review.name}</a>
+      ) : (
+        review.name
+      )}
+    </span>
+    {review.source && (
+      <img
+        src={sourceIcons[review.source].src}
+        alt={sourceIcons[review.source].label}
+        title={sourceIcons[review.source].label}
+        class:list={["shrink-0 opacity-40", compact ? "h-4 w-4" : "h-5 w-5"]}
+      >
+    )}
+  </figcaption>
+  <blockquote class:list={["text-gray-700", compact ? "mt-3" : "mt-4"]}>{review.quote}</blockquote>
+</figure>

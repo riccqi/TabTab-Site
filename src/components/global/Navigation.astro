@@ -1,15 +1,16 @@
 ---
 import { Image } from "astro:assets";
+import AppleLogo from "../AppleLogo.astro";
 import tabtabImage from "../../../public/tabtab-full.png";
 ---
-<section class="bg-black/[0.03] backdrop-blur-md rounded-2xl md:rounded-panel shadow-lg mx-4 md:mx-4 lg:mx-8 sticky top-1.5 md:top-4 z-50">
-  <div class="px-0 lg:px-20">
+<section class="sticky top-0 z-50 border-b border-black/10 bg-white/75 backdrop-blur-xl backdrop-saturate-150">
+  <div class="mx-auto max-w-7xl px-5 md:px-8 lg:max-w-[1600px] lg:px-12">
     <div
       x-data="{ open: false }"
-      class="relative w-full py-1.5 mx-auto md:px-6 flex flex-col md:grid md:grid-cols-3 md:items-center">
+      class="relative w-full py-1.5 flex flex-col md:grid md:grid-cols-3 md:items-center">
       <div class="flex flex-row items-center justify-between lg:justify-start">
-        <div class="relative w-24 h-10 md:w-36 md:h-16">
-          <Image src={tabtabImage} width={144} densities={[1, 2]} format="webp" quality={85} loading="eager" alt="TabTab" class="w-full h-full object-contain" />
+        <div class="relative w-24 h-10 md:w-32 md:h-12">
+          <Image src={tabtabImage} width={144} densities={[1, 2]} format="webp" quality={85} loading="eager" alt="TabTab" class="w-full h-full object-contain object-left" />
           <a href="/" class="absolute inset-0">
             <span class="sr-only">Home</span>
           </a>
@@ -47,37 +48,41 @@ import tabtabImage from "../../../public/tabtab-full.png";
         <!-- Center section -->
         <div class="flex flex-col items-center md:flex-row md:items-center space-y-2 md:space-y-0">
           <a
-            class="px-2 lg:px-6 py-2 md:px-3 text-sm font-bold text-black hover:text-accent-400 whitespace-nowrap"
+            class="px-2 py-2 md:px-3 xl:px-6 text-sm font-bold text-black hover:text-accent-400 whitespace-nowrap"
             href="/#features">Features</a
           >
           <a
-            class="px-2 lg:px-6 py-2 md:px-3 text-sm font-bold text-black hover:text-accent-400 whitespace-nowrap"
+            class="px-2 py-2 md:px-3 xl:px-6 text-sm font-bold text-black hover:text-accent-400 whitespace-nowrap"
             href="/pricing/">Pricing</a
           >
           <a
-            class="px-2 lg:px-6 py-2 md:px-3 text-sm font-bold text-black hover:text-accent-400 whitespace-nowrap"
+            class="px-2 py-2 md:px-3 xl:px-6 text-sm font-bold text-black hover:text-accent-400 whitespace-nowrap"
             href="/#faq">
             FAQ
           </a>
           <a
-            class="px-2 lg:px-6 py-2 md:px-3 text-sm font-bold text-black hover:text-accent-400 whitespace-nowrap"
+            class="px-2 py-2 md:px-3 xl:px-6 text-sm font-bold text-black hover:text-accent-400 whitespace-nowrap"
             href="/press/">
             Press Kit
           </a>
           <a
-            class="md:hidden px-4 py-2 mb-2 text-sm font-bold text-white bg-black rounded-button whitespace-nowrap"
-            href="/download/">
-            Try for Free
+            class="download-button md:hidden px-5 py-2 mb-2 text-sm"
+            href="/download/"
+            data-download-button="navigation">
+            <AppleLogo class="w-4 h-4 mr-1.5" />
+            Download for Mac
           </a>
         </div>
       </nav>
       <!-- Primary action (right aligned on desktop; in the menu on mobile) -->
       <div class="hidden md:flex items-center md:justify-self-end md:col-start-3">
         <a
-          class="items-center justify-center h-12 font-bold text-xs sm:text-sm md:text-base rounded-button focus-visible:outline-black focus:outline-none inline-flex bg-black border-2 border-black duration-200 focus-visible:ring-black hover:bg-transparent hover:border-black hover:text-black px-4 md:px-6 md:py-4 text-center text-white whitespace-nowrap"
+          class="download-button h-10 px-5 text-sm"
           href="/download/"
+          data-download-button="navigation"
         >
-          Try for Free
+          <AppleLogo class="w-4 h-4 mr-1.5" />
+          Download for Mac
         </a>
       </div>
     </div>
