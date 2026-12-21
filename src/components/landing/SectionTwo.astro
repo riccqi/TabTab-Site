@@ -31,7 +31,7 @@ const appRequestUrl = `mailto:hello@tabtabapp.net?subject=${encodeURIComponent("
 ---
 <div id="features" class="scroll-mt-16">
   {demos.map((demo) => (
-    <section class:list={["px-8 py-12 md:px-12 md:py-14", demo.background]}>
+    <section class:list={["px-8 pt-12 md:px-12 md:py-14", demo.showApps && "pb-12", demo.background]}>
       <div class="mx-auto max-w-3xl text-center">
         <h2 class="font-display text-3xl font-medium tracking-tight text-balance text-black md:text-[2.5rem] md:leading-tight">
           {demo.title}
@@ -43,7 +43,8 @@ const appRequestUrl = `mailto:hello@tabtabapp.net?subject=${encodeURIComponent("
           </a>
         )}
       </div>
-      {/* The recordings have white edges; multiply lets the section background show through them. */}
+      {/* The recordings have white edges; multiply lets the section background show through them.
+          On mobile the video bleeds past the section padding to the screen edges. */}
       <video
         data-lazy-video
         data-speed={demo.speed}
@@ -55,7 +56,7 @@ const appRequestUrl = `mailto:hello@tabtabapp.net?subject=${encodeURIComponent("
         poster={`/${demo.video}-poster.webp`}
         width="1280"
         height="768"
-        class="mx-auto mt-6 aspect-[5/3] w-full max-w-5xl object-cover mix-blend-multiply md:mt-8"
+        class="-mx-8 mt-6 aspect-[5/3] w-[calc(100%+4rem)] max-w-none object-cover mix-blend-multiply md:mx-auto md:mt-8 md:w-full md:max-w-5xl"
       >
         <source data-src={`/${demo.video}.mp4`} type="video/mp4">
         Your browser does not support the video tag.
@@ -67,7 +68,7 @@ const appRequestUrl = `mailto:hello@tabtabapp.net?subject=${encodeURIComponent("
             Don’t see your app?{" "}
             <a href={appRequestUrl} class="font-semibold text-accent-600 hover:text-accent-700">Request it</a>
           </p>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+          <div class="grid grid-cols-4 gap-x-2 gap-y-5 sm:gap-6 lg:grid-cols-6">
             {supportedApps.map((app) => (
               <div class="flex flex-col items-center">
                 <Image
@@ -79,9 +80,9 @@ const appRequestUrl = `mailto:hello@tabtabapp.net?subject=${encodeURIComponent("
                   quality={85}
                   loading="lazy"
                   decoding="async"
-                  class:list={["w-16 h-16 object-contain", app.logoPadding]}
+                  class:list={["size-12 object-contain sm:size-16", app.logoPadding]}
                 />
-                <p class="mt-2 text-sm text-center">{app.name}</p>
+                <p class="mt-2 text-center text-xs text-balance sm:text-sm">{app.name}</p>
               </div>
             ))}
           </div>

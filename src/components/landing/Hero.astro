@@ -7,7 +7,7 @@ const appleStripes = ["#61BB46", "#FDB827", "#F5821F", "#E03A3E", "#963D97", "#0
 ---
 <section>
   <div
-    class="mx-auto max-w-7xl lg:max-w-[1600px] px-8 md:px-8 lg:px-12 md:pt-4 pb-8 mt-6">
+    class="mx-auto max-w-7xl lg:max-w-[1600px] px-8 md:px-8 lg:px-12 md:pt-4 pb-8 md:mt-6">
 
     <div class="flex flex-col lg:grid lg:grid-cols-[minmax(0,27rem)_auto] xl:grid-cols-[auto_auto] lg:justify-center lg:items-center lg:gap-8 xl:gap-10">
 
@@ -41,7 +41,8 @@ const appleStripes = ["#61BB46", "#FDB827", "#F5821F", "#E03A3E", "#963D97", "#0
             </span> <br class="hidden xl:block"><span class="whitespace-nowrap">for <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="4 0.9 16 20"
-              class="group inline-block h-[0.98em] w-auto -mt-[0.2em] mr-[0.08em] align-[-0.04em]"
+              id="hero-apple-logo"
+              class="group inline-block touch-manipulation h-[0.98em] w-auto -mt-[0.2em] mr-[0.08em] align-[-0.04em]"
               aria-hidden="true"
             ><defs>
               {/* The six stripes of the 1977 logo, over the apple's body; the leaf takes the first. */}
@@ -53,7 +54,7 @@ const appleStripes = ["#61BB46", "#FDB827", "#F5821F", "#E03A3E", "#963D97", "#0
                   </Fragment>
                 ))}
               </linearGradient>
-            </defs><path class="group-hover:opacity-0" fill="currentColor" d={appleLogo} /><path class="opacity-0 group-hover:opacity-100" fill="url(#apple-stripes)" d={appleLogo} /></svg>Mac</span>
+            </defs><path class="group-hover:opacity-0 group-data-striped:opacity-0" fill="currentColor" d={appleLogo} /><path class="opacity-0 group-hover:opacity-100 group-data-striped:opacity-100" fill="url(#apple-stripes)" d={appleLogo} /></svg>Mac</span>
           </h1>
           <p class="mt-5 text-xl text-gray-600 text-balance md:text-2xl">
             Supercharged alt-tab for every window and browser tab.
@@ -73,11 +74,11 @@ const appleStripes = ["#61BB46", "#FDB827", "#F5821F", "#E03A3E", "#963D97", "#0
         </div>
       </div>
 
-      <div class="relative w-full mx-auto max-w-2xl items-center pt-2 lg:w-auto lg:max-w-none lg:pt-0 order-first lg:order-last">
-        <div class="rounded-xl overflow-hidden relative aspect-[4/3] mx-auto md:h-[clamp(240px,calc(100svh-350px),504px)] md:w-auto md:max-w-full lg:h-auto lg:w-[min(calc((100svh-268px)*4/3),calc(min(100vw,1600px)-600px))] xl:w-[min(calc((100svh-268px)*4/3),calc(min(100vw,1600px)-690px))] min-[90rem]:w-[min(calc((100svh-268px)*4/3),calc(min(100vw,1600px)-830px))]">
+      <div class="relative -mx-8 items-center md:mx-auto md:w-full md:max-w-2xl md:pt-2 lg:w-auto lg:max-w-none lg:pt-0 order-first lg:order-last">
+        <div class="md:rounded-xl overflow-hidden relative aspect-[4/3] mx-auto md:h-[clamp(240px,calc(100svh-350px),504px)] md:w-auto md:max-w-full lg:h-auto lg:w-[min(calc((100svh-268px)*4/3),calc(min(100vw,1600px)-600px))] xl:w-[min(calc((100svh-268px)*4/3),calc(min(100vw,1600px)-690px))] min-[90rem]:w-[min(calc((100svh-268px)*4/3),calc(min(100vw,1600px)-830px))]">
           <video
             id="demo-video"
-            class="w-full h-full lg:rounded-2xl object-cover rounded shadow-2xl scale-101"
+            class="w-full h-full lg:rounded-2xl object-cover md:rounded shadow-2xl scale-101"
             loop
             muted
             playsinline
@@ -112,6 +113,12 @@ const appleStripes = ["#61BB46", "#FDB827", "#F5821F", "#E03A3E", "#963D97", "#0
     </div>
 
     <script>
+      // Touch screens have no hover, so a tap switches the logo's stripes on and off.
+      const appleLogo = document.getElementById('hero-apple-logo');
+      appleLogo?.addEventListener('pointerup', (event) => {
+        if (event.pointerType !== 'mouse') appleLogo.toggleAttribute('data-striped');
+      });
+
       const video = document.querySelector<HTMLVideoElement>('#demo-video');
       if (video) {
         const poster = document.getElementById('demo-poster');

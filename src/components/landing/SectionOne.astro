@@ -1,137 +1,83 @@
-<section>
-  <div
-    class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 items-center px-8 py-12 md:py-14"
-  >
-    <div class="mx-auto max-w-xl text-center">
+---
+const features = [
+  {
+    title: "Every window",
+    description: "Jump to any window, even in fullscreen or another Space.",
+    icon: "macwindow.on.rectangle",
+  },
+  {
+    title: "Every tab",
+    description: "Tabs from Chrome, Safari, VS Code, Finder and more, sorted and grouped your way.",
+    icon: "rectangle.grid.1x2.fill",
+  },
+  {
+    title: "Instant search",
+    description: "Find anything by app, title or URL.",
+    icon: "magnifyingglass",
+  },
+  {
+    title: "Truly native",
+    description: "Looks and feels right at home on macOS.",
+    icon: "apple.logo",
+  },
+  {
+    title: "Keyboard first",
+    description: "Set your own hotkeys, or take over ⌘\u00a0Tab. No mouse needed.",
+    icon: "keyboard.fill",
+  },
+  {
+    title: "Light and fast",
+    description: "Under 100 MB of memory, even with hundreds of windows and tabs.",
+    icon: "hare.fill",
+  },
+];
+
+// The heading is written like a signature: one even pen line with looping tails. The f's tail dips into the subtitle.
+// Letters sit on y=100. Each one starts where the last one ends (y=88), so they join up; `advance` is that distance.
+const e = { path: "M0 88C14 78 37 76 37 64C37 53 14 54 12 76C10 98 28 106 48 88", advance: 48 };
+const letters = [
+  { path: "M4 34C6 12 28 -4 30 14C32 38 22 74 18 100M78 4C62 14 44 46 25 58C48 46 42 114 72 88", advance: 72 }, // K
+  e,
+  { path: "M0 88C8 80 12 72 14 60C8 84 10 100 26 100C40 100 48 80 50 60C50 90 48 124 36 140C26 153 6 146 12 129C18 113 48 110 70 90", advance: 98 }, // y, plus the space
+  { path: "M0 90C22 78 46 38 42 14C39 -4 24 6 23 34L22 150C22 176 43 172 43 146C43 120 34 102 22 98C36 102 46 98 56 88", advance: 56 }, // f
+  e,
+  { path: "M0 88C4 85 7 82 10 78M46 64C36 54 10 58 10 82C10 106 40 106 46 62C42 84 42 100 54 100C60 100 66 95 72 88", advance: 72 }, // a
+  { path: "M0 88C14 74 24 48 26 18C20 60 18 100 34 100C42 100 48 95 54 88M8 50L46 46", advance: 54 }, // t
+  { path: "M0 88C8 80 12 72 14 60C8 84 10 100 26 100C40 100 48 80 50 60C46 84 46 100 58 100C64 100 70 95 76 88", advance: 76 }, // u
+  { path: "M0 88C10 78 14 66 16 54C20 66 32 66 42 61C36 80 34 100 46 100C54 100 60 95 66 88", advance: 66 }, // r
+  e,
+  { path: "M0 88C12 78 20 66 22 54C22 70 42 76 40 90C38 104 14 104 8 92", advance: 44 }, // s
+];
+let penX = 0;
+const lettering = letters.map(({ path, advance }) => {
+  const x = penX;
+  penX += advance;
+  return { path, x };
+});
+---
+<section class="px-8 py-12 md:px-12 md:py-14 lg:px-24">
+  <div class="mx-auto max-w-xl text-center">
+    <h2>
+      <span class="sr-only">Key features</span>
+      <svg viewBox={`-24 -8 ${penX + 48} 184`} class="mx-auto relative h-auto w-52 text-black md:w-72" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(18 0) skewX(-10)">
+            {lettering.map(({ path, x }) => <path d={path} transform={`translate(${x} 0)`} />)}
+          </g>
+        </g>
+      </svg>
+    </h2>
+    <p class="-mt-4 text-lg text-balance text-gray-500 md:text-xl">All in one compact, native Mac app.</p>
+  </div>
+  <div class="mx-auto grid max-w-5xl gap-x-10 gap-y-8 pt-10 text-center md:grid-cols-3 md:gap-y-12">
+    {features.map((feature) => (
       <div>
-        <!-- Section icon -->
-    <div class="flex justify-center mb-5">
-      <div class="bg-gradient-to-br from-amber-200 to-amber-400 rounded-2xl md:rounded-3xl p-5">
-        <img src="/symbols/star.fill.svg" alt="Star icon" class="w-8 h-8 md:w-12 md:h-12 filter brightness-0 invert">
-      </div>
-    </div>
-        <h2
-          class="text-3xl tracking-tight font-medium text-black md:text-[2.5rem] md:leading-tight font-display"
-        >
-          Key features
-        </h2><p
-          class="mt-3 text-lg text-balance mx-auto tracking-tight text-gray-500"
-        >
-          All in one compact, native Mac app.
-        </p>
-      </div>
-    </div>
-    <div>
-      <div class="mx-auto max-w-7xl pt-10">
-        <div>
-          <div
-            class="grid gap-10 grid-cols-1 lg:space-y-0 lg:text-center md:grid-cols-3"
-          >
-            <div class="text-center">
-              <div class="flex flex-col items-center">
-                <div
-                  class="items-center justify-center text-accent-500 bg-gradient-to-br from-gray-700 to-gray-900 rounded-xl flex h-16 w-16"
-                >
-                  <img src="/symbols/macwindow.on.rectangle.svg" alt="Windows switching" class="w-8 h-8 filter brightness-0 invert">
-                </div>
-                <h3
-                  class="mt-4 text-lg font-semibold leading-6 text-black font-display tracking-tight"
-                >
-                  Windows switching
-                </h3>
-              </div>
-              <div class="mt-4 text-gray-500 text-sm">
-                Switch between all the windows across your Mac. Fullscreen windows and multiple spaces supported.
-              </div>
-            </div>
-            <div class="text-center">
-              <div class="flex flex-col items-center">
-                <div
-                  class="items-center justify-center text-accent-500 bg-gradient-to-br from-gray-700 to-gray-900 rounded-xl flex h-16 w-16"
-                >
-                  <img src="/symbols/rectangle.grid.1x2.fill.svg" alt="Tabs switching" class="w-8 h-8">
-                </div>
-                <h3
-                  class="mt-4 text-lg font-semibold leading-6 text-black font-display tracking-tight"
-                >
-                  Tabs switching
-                </h3>
-              </div>
-              <div class="mt-4 text-gray-500 text-sm">
-                Easily find and switch back to tabs of supported apps like Google Chrome, Safari, Visual Studio Code, Finder, and more. Tabs are tracked automatically, with sorting by recency or alphabetically and grouping by window or app.
-              </div>
-            </div>
-            <div class="text-center">
-              <div class="flex flex-col items-center">
-                <div
-                  class="items-center justify-center text-accent-500 bg-gradient-to-br from-gray-700 to-gray-900 rounded-xl flex h-16 w-16"
-                >
-                  <img src="/symbols/magnifyingglass.svg" alt="Search" class="w-8 h-8">
-                </div>
-                <h3
-                  class="mt-4 text-lg font-semibold leading-6 text-black font-display tracking-tight"
-                >
-                  Search
-                </h3>
-              </div>
-              <div class="mt-4 text-gray-500 text-sm">
-                Search across all your windows and tabs, with support for searching by app name, window title, tab title and even URLs.
-              </div>
-            </div>
-            <div class="text-center">
-              <div class="flex flex-col items-center">
-                <div
-                  class="items-center justify-center text-accent-500 bg-gradient-to-br from-gray-700 to-gray-900 rounded-xl flex h-16 w-16"
-                >
-                  <img src="/symbols/apple.logo.svg" alt="Native design" class="w-8 h-8">
-                </div>
-                <h3
-                  class="mt-4 text-lg font-semibold leading-6 text-black font-display tracking-tight"
-                >
-                  Native design
-                </h3>
-              </div>
-              <div class="mt-4 text-gray-500 text-sm">
-                Seamlessly integrates with macOS, providing a native look and feel while maintaining a compact footprint.
-              </div>
-            </div>
-            <div class="text-center">
-              <div class="flex flex-col items-center">
-                <div
-                  class="items-center justify-center text-accent-500 bg-gradient-to-br from-gray-700 to-gray-900 rounded-xl flex h-16 w-16"
-                >
-                  <img src="/symbols/keyboard.fill.svg" alt="Hotkey optimised" class="w-8 h-8">
-                </div>
-                <h3
-                  class="mt-4 text-lg font-semibold leading-6 text-black font-display tracking-tight"
-                >
-                  Keyboard friendly
-                </h3>
-              </div>
-              <div class="mt-4 text-gray-500 text-sm">
-                Designed with mouse-free navigation in mind -- featuring customizable hotkeys, with the ability to replace the native Command+Tab app switcher.
-              </div>
-            </div>
-            <div class="text-center">
-              <div class="flex flex-col items-center">
-                <div
-                  class="items-center justify-center text-accent-500 bg-gradient-to-br from-gray-700 to-gray-900 rounded-xl flex h-16 w-16"
-                >
-                  <img src="/symbols/hare.fill.svg" alt="Fast" class="w-8 h-8">
-                </div>
-                <h3
-                  class="mt-4 text-lg font-semibold leading-6 text-black font-display tracking-tight"
-                >
-                  Fast
-                </h3>
-              </div>
-              <div class="mt-4 text-gray-500 text-sm">
-               Lightweight with low memory usage (sub 100MB), ensuring smooth operation even with hundreds of windows and tabs.
-              </div>
-            </div>
-          </div>
+        <div class="mx-auto flex size-14 items-center justify-center rounded-xl bg-gradient-to-br from-gray-700 to-gray-900">
+          <img src={`/symbols/${feature.icon}.svg`} alt="" class="size-7 brightness-0 invert" />
         </div>
+        <h3 class="mt-3 font-display text-lg leading-6 font-semibold tracking-tight text-black">{feature.title}</h3>
+        <p class="mx-auto mt-1 max-w-xs text-base text-balance text-gray-500">{feature.description}</p>
       </div>
-    </div>
+    ))}
   </div>
 </section>
