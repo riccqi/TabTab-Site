@@ -22,6 +22,29 @@ const LIFETIME_CENTS = 8999;
 
 const dollars = cents => (cents / 100).toFixed(2);
 
+// Polar applies the subscription discount once, on the first invoice.
+export const trialOffer = Object.freeze({
+  enabled: true,
+  token: "oKv-q2iseforxjHfRcQxZdwU",
+  subscriptionCode: "C60BA8467C738EFB",
+  subscriptionPercent: 30,
+  lifetimeCode: "5AA307D19665D719",
+  lifetimeDiscountCents: 2199,
+});
+const firstPayment = cents => dollars(Math.round(cents * (100 - trialOffer.subscriptionPercent) / 100));
+export const trialPrices = Object.freeze({
+  monthly: firstPayment(MONTHLY_CENTS),
+  annual: firstPayment(ANNUAL_CENTS),
+  lifetime: dollars(LIFETIME_CENTS - trialOffer.lifetimeDiscountCents),
+});
+
+export function trialCheckoutUrl(planId, checkout) {
+  if (!trialOffer.enabled || !checkout) return checkout;
+  const url = new URL(checkout);
+  url.searchParams.set("discount_code", planId === "lifetime" ? trialOffer.lifetimeCode : trialOffer.subscriptionCode);
+  return url.href;
+}
+
 /** "2.92": the annual price spread over twelve months. */
 export const annualPerMonth = dollars(ANNUAL_CENTS / 12);
 /** 42: how much the annual plan saves against twelve monthly payments, in percent. */
@@ -31,6 +54,7 @@ export const annualSavingPercent = Math.round((1 - ANNUAL_CENTS / (MONTHLY_CENTS
 export const plans = Object.freeze([
   {
     id: "monthly",
+    trialPrice: trialPrices.monthly,
     label: "Monthly",
     price: dollars(MONTHLY_CENTS),
     unit: "/month",
@@ -39,6 +63,7 @@ export const plans = Object.freeze([
   },
   {
     id: "annual",
+    trialPrice: trialPrices.annual,
     label: "Annual",
     price: dollars(ANNUAL_CENTS),
     unit: "/year",
@@ -47,6 +72,7 @@ export const plans = Object.freeze([
   },
   {
     id: "lifetime",
+    trialPrice: trialPrices.lifetime,
     label: "Lifetime",
     price: dollars(LIFETIME_CENTS),
     unit: "once",

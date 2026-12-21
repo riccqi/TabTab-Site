@@ -47,3 +47,14 @@ form https://api.polar.sh/v1/checkout-links/polar_cl_<id>/redirect. CI and the P
 workflow run the same command and check pricing, the download flow, renewal disclosures,
 provider links, routes and frontend-only content. Never publish a sandbox or a
 short-lived checkout-session URL.
+
+### Post-trial offers
+
+The app opens the pricing page with the opaque `offer` value in `trialOffer.token`.
+Keep this stable across price changes. The link and code are shareable and visible in
+the static site. Polar restricts the fixed USD discount to Lifetime and the percentage discount to the first invoice of Monthly and Annual.
+
+To change the price, configure the corresponding discount in Polar and update
+the matching code and amount in `trialOffer` in `src/data/billing.mjs` together. Update the expected
+price in `scripts/validate-billing.mjs` and run `npm run verify`. To end the offer,
+publish with `enabled: false` and retire both codes in Polar.

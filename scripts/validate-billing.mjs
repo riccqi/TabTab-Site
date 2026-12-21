@@ -1,6 +1,6 @@
 // Unit checks for the billing rules in src/data/billing.mjs.
 import assert from "node:assert/strict";
-import { annualPerMonth, annualSavingPercent, billingConfig, checkoutUrl, defaultPlanId, macsPerPlan, plans, portalUrl, rolloutMode, trialDays } from "../src/data/billing.mjs";
+import { annualPerMonth, annualSavingPercent, billingConfig, checkoutUrl, defaultPlanId, macsPerPlan, plans, portalUrl, rolloutMode, trialDays, trialCheckoutUrl, trialPrices, trialOffer } from "../src/data/billing.mjs";
 import { visitSource, withVisitSource } from "../src/data/visit-source.mjs";
 
 const link = id => `https://api.polar.sh/v1/checkout-links/polar_cl_${id}/redirect`;
@@ -12,6 +12,20 @@ const allLinks = {
 const RETIRED = link("xUfKGtMMTdza7ZCvzGAjePjlTzEtGgVEbBeBK2S3v8Q");
 
 const checks = [
+  ["trial checkout uses the correct discount and preserves attribution", () => {
+    const { checkout } = billingConfig(allLinks);
+    assert.deepEqual(trialPrices, { monthly: "3.49", annual: "24.49", lifetime: "68.00" });
+    assert.notEqual(trialOffer.subscriptionCode, trialOffer.lifetimeCode);
+    for (const { id } of plans) {
+      assert.equal(trialCheckoutUrl(id, null), null);
+      assert.equal(new URL(checkout[id]).searchParams.has("discount_code"), false);
+      const url = new URL(withVisitSource(trialCheckoutUrl(id, checkout[id]), { utm_source: "app" }));
+      const code = id === "lifetime" ? trialOffer.lifetimeCode : trialOffer.subscriptionCode;
+      assert.equal(url.searchParams.get("discount_code"), trialOffer.enabled ? code : null);
+      assert.equal(url.searchParams.get("utm_source"), "app");
+      assert.equal(url.searchParams.get("custom_field_data.tabtab-email-updates-v1"), "true");
+    }
+  }],
   ["rollout defaults to preview and rejects unknown modes", () => {
     assert.equal(rolloutMode(undefined), "preview");
     assert.equal(rolloutMode(""), "preview");
