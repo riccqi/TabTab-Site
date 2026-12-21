@@ -90,6 +90,7 @@ const buttonBase = "inline-flex items-center justify-center w-full h-12 px-4 tex
                 x-bind:href={`sale ? ${JSON.stringify(saleCheckoutUrl(billing.checkout[plan.id]))} : ${JSON.stringify(billing.checkout[plan.id])}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-checkout-link
                 x-show={`plan === '${plan.id}'`}
                 style={plan.id === defaultPlanId ? undefined : "display: none"}
               >Buy Now</a>
@@ -124,6 +125,18 @@ const buttonBase = "inline-flex items-center justify-center w-full h-12 px-4 tex
     </div>
   </div>
 </section>
+
+<script>
+  import { withVisitSource } from "../../data/visit-source.mjs";
+
+  // Added on click because the sale switches these links while the page is open.
+  const addSource = (event: MouseEvent) => {
+    const link = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('[data-checkout-link]');
+    if (link) link.href = withVisitSource(link.href);
+  };
+  document.addEventListener('click', addSource, true);
+  document.addEventListener('auxclick', addSource, true);
+</script>
 
 <style>
   .black-friday-gradient {

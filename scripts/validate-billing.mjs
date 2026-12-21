@@ -1,6 +1,7 @@
 // Unit checks for the billing rules in src/data/billing.mjs.
 import assert from "node:assert/strict";
 import { annualPerMonth, annualSavingPercent, billingConfig, checkoutUrl, defaultPlanId, macsPerPlan, plans, portalUrl, rolloutMode, trialDays } from "../src/data/billing.mjs";
+import { visitSource, withVisitSource } from "../src/data/visit-source.mjs";
 
 const link = id => `https://api.polar.sh/v1/checkout-links/polar_cl_${id}/redirect`;
 const allLinks = {
@@ -112,6 +113,25 @@ const checks = [
       "http://polar.sh/tabtab/portal", "https://u:p@polar.sh/tabtab/portal"]) {
       assert.throws(() => portalUrl(bad), undefined, bad);
     }
+  }],
+  ["a visit's source is its campaign, else its referring site, else direct", () => {
+    const site = "https://tabtabapp.net";
+    assert.deepEqual(visitSource(`${site}/compare/alttab/?x=1`, "https://www.youtube.com/"), { utm_source: "youtube.com", reference_id: "/compare/alttab/" });
+    assert.deepEqual(visitSource(`${site}/?utm_source=newsletter&utm_campaign=launch`, "https://mail.google.com/"), { utm_source: "newsletter", utm_campaign: "launch", reference_id: "/" });
+    assert.deepEqual(visitSource(`${site}/pricing/`, ""), { utm_source: "direct", reference_id: "/pricing/" });
+    // Not arrivals: another page here, and the checkout's back button.
+    assert.equal(visitSource(`${site}/pricing/`, `${site}/`), null);
+    assert.equal(visitSource(`${site}/pricing/`, "https://polar.sh/"), null);
+    assert.equal(visitSource(`${site}/?utm_source=${"a".repeat(500)}`, "").utm_source.length, 100);
+  }],
+  ["checkout links carry the source and keep their other parameters", () => {
+    const checkout = checkoutUrl(link("Example123"));
+    const url = new URL(withVisitSource(checkout, { utm_source: "youtube.com", reference_id: "/", customer_email: "a@example.com" }));
+    assert.equal(url.searchParams.get("utm_source"), "youtube.com");
+    assert.equal(url.searchParams.get("reference_id"), "/");
+    assert.equal(url.searchParams.get("custom_field_data.tabtab-email-updates-v1"), "true");
+    assert.equal(url.searchParams.has("customer_email"), false);
+    assert.equal(withVisitSource(checkout, null), checkout);
   }],
 ];
 

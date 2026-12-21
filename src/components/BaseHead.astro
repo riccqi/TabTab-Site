@@ -84,6 +84,10 @@ const resolvedStructuredData = structuredData ?? (Astro.url.pathname === "/" ? [
     try { sessionStorage.setItem('download-button', location); } catch {}
   });
 </script>
+<script>
+  import { rememberVisitSource } from "../data/visit-source.mjs";
+  rememberVisitSource();
+</script>
 
 <title>{title}</title>
 
