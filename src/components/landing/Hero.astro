@@ -38,12 +38,10 @@ const appleStripes = ["#61BB46", "#FDB827", "#F5821F", "#E03A3E", "#963D97", "#0
             class="text-4xl tracking-tight font-bold text-balance md:text-5xl min-[90rem]:text-6xl md:leading-[1.06] font-display mt-6">
             <span class="bg-gradient-to-b from-accent-300 to-accent-600 bg-clip-text text-transparent">
               All-in-one <br class="hidden xl:block"><span class="xl:whitespace-nowrap">window and tab switcher</span>
-            </span> <br class="hidden xl:block"><span class="whitespace-nowrap">for <svg
+            </span> <br class="hidden xl:block"><span class="whitespace-nowrap">for <span class="relative has-data-newton:inline-block"><span id="hero-apple-logo" class="group touch-manipulation select-none" aria-hidden="true"><svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="4 0.9 16 20"
-              id="hero-apple-logo"
-              class="group inline-block touch-manipulation h-[0.98em] w-auto -mt-[0.2em] mr-[0.08em] align-[-0.04em]"
-              aria-hidden="true"
+              class="inline-block group-data-newton:hidden h-[0.98em] w-auto -mt-[0.2em] mr-[0.08em] align-[-0.04em]"
             ><defs>
               {/* The six stripes of the 1977 logo, over the apple's body; the leaf takes the first. */}
               <linearGradient id="apple-stripes" gradientUnits="userSpaceOnUse" x1="0" y1="5.71" x2="0" y2="20.5">
@@ -54,8 +52,16 @@ const appleStripes = ["#61BB46", "#FDB827", "#F5821F", "#E03A3E", "#963D97", "#0
                   </Fragment>
                 ))}
               </linearGradient>
-            </defs><path class="group-hover:opacity-0 group-data-striped:opacity-0" fill="currentColor" d={appleLogo} /><path class="opacity-0 group-hover:opacity-100 group-data-striped:opacity-100" fill="url(#apple-stripes)" d={appleLogo} /></svg>Mac</span>
+            </defs><path class="group-hover:opacity-0 group-data-striped:opacity-0" fill="currentColor" d={appleLogo} /><path class="opacity-0 group-hover:opacity-100 group-data-striped:opacity-100" fill="url(#apple-stripes)" d={appleLogo} /></svg>{/* Ronald Wayne's 1976 logo (public domain, via Wikimedia Commons), shown after rapid clicks. */}<img data-src="/apple-1976-logo.webp" alt="" width="358" height="520" draggable="false" class="newton-logo hidden h-[2.6em] w-auto max-w-none mt-0 -mb-[0.3em] mx-[0.12em] align-middle group-data-newton:inline-block" /></span></span>Mac</span>
           </h1>
+          {/* Added beside the 1976 logo when it appears, so the offer isn't part of the page title. NEWTON10 is a Polar discount. */}
+          <template id="newton-offer">
+            <span class="newton-offer absolute bottom-[calc(100%+0.25rem)] left-1/2 z-20 w-max -translate-x-1/2 rounded-2xl bg-black px-4 py-3 text-left font-sans text-sm leading-5 font-normal tracking-normal whitespace-nowrap text-white shadow-xl lg:bottom-[calc(100%-0.75rem)] lg:left-[calc(100%-0.25rem)] lg:translate-x-0">
+              <span class="block text-gray-300">Use code <strong class="font-semibold text-white select-all">NEWTON10</strong> for 10% off<br />your first payment.</span>
+              <a href="/pricing/" class="mt-1.5 inline-block font-semibold text-accent-300 hover:text-white">See pricing →</a>
+              <svg viewBox="0 0 16 12" class="absolute top-full left-[62%] -mt-px h-3 w-4 text-black lg:left-4" aria-hidden="true"><path d="M3.5 0h10C11 2.5 7 6.5 3 9.5 4 6.5 4 3 3.5 0Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" /></svg>
+            </span>
+          </template>
           <p class="mt-5 text-xl text-gray-600 text-balance md:text-2xl">
             Supercharged alt-tab for every window and browser tab.
           </p>
@@ -113,11 +119,46 @@ const appleStripes = ["#61BB46", "#FDB827", "#F5821F", "#E03A3E", "#963D97", "#0
     </div>
 
     <script>
-      // Touch screens have no hover, so a tap switches the logo's stripes on and off.
       const appleLogo = document.getElementById('hero-apple-logo');
-      appleLogo?.addEventListener('pointerup', (event) => {
-        if (event.pointerType !== 'mouse') appleLogo.toggleAttribute('data-striped');
-      });
+      const newtonLogo = appleLogo?.querySelector('img');
+      const newtonOffer = document.querySelector<HTMLTemplateElement>('#newton-offer');
+      if (appleLogo && newtonLogo) {
+        const rapidGap = 500;
+        const clicksNeeded = 5;
+        let clicks = 0;
+        let lastClick = -Infinity;
+
+        // Rapid clicks would otherwise select the title.
+        appleLogo.addEventListener('mousedown', (event) => event.preventDefault());
+
+        appleLogo.addEventListener('pointerup', async (event) => {
+          if (event.button !== 0) return;
+          const rapid = event.timeStamp - lastClick < rapidGap;
+          lastClick = event.timeStamp;
+          clicks = rapid ? clicks + 1 : 1;
+
+          // Five rapid clicks show Apple's 1976 logo. A later click, once the burst is over, puts it back.
+          if (appleLogo.hasAttribute('data-newton')) {
+            if (!rapid) {
+              appleLogo.removeAttribute('data-newton');
+              appleLogo.parentElement?.querySelector('.newton-offer')?.remove();
+            }
+            return;
+          }
+
+          // Touch screens have no hover, so a tap switches the logo's stripes on and off.
+          if (event.pointerType !== 'mouse') appleLogo.toggleAttribute('data-striped');
+
+          if (clicks === 2 && !newtonLogo.src) newtonLogo.src = newtonLogo.dataset.src!;
+          if (clicks === clicksNeeded) {
+            await newtonLogo.decode().then(() => {
+              appleLogo.removeAttribute('data-striped');
+              appleLogo.setAttribute('data-newton', '');
+              if (newtonOffer) appleLogo.after(newtonOffer.content.cloneNode(true));
+            }, () => {});
+          }
+        });
+      }
 
       const video = document.querySelector<HTMLVideoElement>('#demo-video');
       if (video) {
@@ -169,3 +210,32 @@ const appleStripes = ["#61BB46", "#FDB827", "#F5821F", "#E03A3E", "#963D97", "#0
     </script>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .newton-logo {
+      animation: newton-pop 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .newton-offer {
+      transform-origin: 62% 100%;
+      animation: offer-pop 300ms 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+    @media (min-width: 64rem) {
+      .newton-offer {
+        transform-origin: 1rem 100%;
+      }
+    }
+  }
+  @keyframes newton-pop {
+    from {
+      transform: scale(0.35) rotate(-12deg);
+      opacity: 0;
+    }
+  }
+  @keyframes offer-pop {
+    from {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+  }
+</style>

@@ -31,6 +31,7 @@ const knownHosts = new Set([
   "tabtabapp.net", "github.com", "app.lemonsqueezy.com", "unpkg.com", "www.googletagmanager.com",
   "x.com", "www.youtube.com", "discord.gg", "www.producthunt.com", "alt-tab.app",
   "challenges.cloudflare.com", "www.linkedin.com", "www.cloudflare.com", "telemetrydeck.com", "support.apple.com", "support.google.com",
+  "www.macg.co", "www.ifun.de", "sspai.com", "www.createwithswift.com", // press coverage linked from the homepage
   "updates.tabtabapp.net", // the existing public email-signup form
 ]);
 for (const link of [...Object.values(billing.checkout), billing.portalUrl]) if (link) knownHosts.add(new URL(link).hostname);
