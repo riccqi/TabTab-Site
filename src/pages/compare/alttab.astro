@@ -2,10 +2,10 @@
 import TabTabScreenshot from "../../components/TabTabScreenshot.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import DownloadCta from "../../components/global/DownloadCta.astro";
-import { macsPerPlan, plans, trialDays } from "../../data/billing.mjs";
+import { trialDays } from "../../data/billing.mjs";
 
 const title = "AltTab Alternative for Mac: TabTab vs AltTab";
-const description = "Looking for an AltTab alternative for Mac? Compare TabTab and AltTab on browser tab search, window previews, shortcuts and price, and see which one suits you.";
+const description = "Looking for an AltTab alternative for Mac? TabTab finds every window and every tab, in your browsers, code editor and more. See how the two compare.";
 const siteUrl = Astro.site ?? new URL("https://tabtabapp.net");
 const pageUrl = new URL("/compare/alttab/", siteUrl).href;
 const imageUrl = new URL("/og-image.png", siteUrl).href;
@@ -33,21 +33,11 @@ const structuredData = {
   ],
 };
 
-const [monthly, annual, lifetime] = ["monthly", "annual", "lifetime"].map(id => plans.find(plan => plan.id === id)!.price);
-
 const comparisonRows = [
-  ["Price", `${trialDays}-day free trial, then $${monthly}/month, $${annual}/year or $${lifetime} once`, "Free for window switching. Pro is $9.99 once, or $24.99 once with all future updates"],
-  ["Macs per license", `${macsPerPlan}`, "3 with Pro"],
-  ["Searches", "Windows and individual tabs", "Windows only, with Pro"],
-  ["Window previews", "No", "Yes, live thumbnails"],
-  ["Tab workflow", "Search once and open the tab", "Switch windows, then find the tab inside the app"],
-  ["Tab URL search", "Yes", "No"],
-  ["Interface", "Clean, compact UI with app icons, browser favicons, and mouse support", "Window previews, app icon, and title layouts"],
-  ["Keyboard shortcuts", "Familiar macOS defaults and multiple custom shortcuts", "Customizable. Up to 9 shortcuts with Pro"],
-  ["Switcher actions", "Minimize windows; close windows and tabs", "Close, minimize, and fullscreen windows"],
-  ["Open source", "No", "Yes"],
-  ["macOS version", "macOS 14 or later", "macOS 12 or later"],
-  ["Privacy", "No personal data stored; limited anonymous analytics", "Usage statistics stay local"],
+  ["Finds", "Windows and tabs", "Windows only"],
+  ["Searches tab URLs", "Yes", "No"],
+  ["Getting to a tab", "Search once and open it", "Switch windows, then look for it"],
+  ["Closes from the list", "Windows and tabs", "Windows only"],
 ];
 ---
 
@@ -65,7 +55,7 @@ const comparisonRows = [
           AltTab alternative for Mac: TabTab vs AltTab
         </h1>
         <p class="mt-7 max-w-3xl text-lg leading-8 text-gray-600">
-          AltTab is a free window switcher with live previews. TabTab is a paid switcher that also finds individual tabs in your browsers, code editor and other supported apps. Choose TabTab if the thing you keep losing is a tab, not a window.
+          AltTab switches between windows. TabTab also finds individual tabs in your browsers, code editor and other supported apps, so you go straight to what you need.
         </p>
         <p class="mt-6 text-balance text-gray-500">
           “Amazing app. AltTab App didn’t work well for me, but this is almost perfect.” <span class="whitespace-nowrap">— Jeffrey Zang</span>
@@ -83,25 +73,12 @@ const comparisonRows = [
       </figure>
 
       <section class="mx-auto mt-16 max-w-4xl">
-        <h2 class="text-3xl font-medium tracking-tight text-black font-display md:text-4xl">Which one should you choose?</h2>
-        <div class="mt-6 grid gap-6 text-lg leading-8 text-gray-600 md:grid-cols-2">
-          <div class="rounded-panel bg-sky-50 p-7">
-            <h3 class="text-xl font-semibold text-black">Choose TabTab if</h3>
-            <ul class="mt-3 list-disc space-y-2 pl-5">
-              <li>You keep many tabs open, or use more than one browser</li>
-              <li>You remember a page's name or address, not which window it's in</li>
-              <li>You want windows and tabs in one compact list</li>
-            </ul>
-          </div>
-          <div class="rounded-panel border border-gray-200 p-7">
-            <h3 class="text-xl font-semibold text-black">Choose AltTab if</h3>
-            <ul class="mt-3 list-disc space-y-2 pl-5">
-              <li>You only need to switch between windows</li>
-              <li>You recognize windows by how they look</li>
-              <li>You want a free or open-source app</li>
-            </ul>
-          </div>
-        </div>
+        <h2 class="text-3xl font-medium tracking-tight text-black font-display md:text-4xl">TabTab is for you if</h2>
+        <ul class="mt-6 list-disc space-y-2 rounded-panel bg-sky-50 p-7 pl-12 text-lg leading-8 text-gray-600">
+          <li>You keep many tabs open, or use more than one browser</li>
+          <li>You remember a page's name or address, not which window it's in</li>
+          <li>You want windows and tabs in one compact list</li>
+        </ul>
       </section>
 
       <section class="mx-auto mt-20 max-w-4xl">
@@ -122,7 +99,7 @@ const comparisonRows = [
             Suppose an issue is open in one of several browser windows. With TabTab, search for a distinctive word in the issue title or part of its URL, then select the tracked tab. With AltTab, choose the browser window first, then use the browser's tab search to locate the issue.
           </p>
           <p class="mt-3">
-            If you remember a window's appearance instead of its title, AltTab's thumbnails may make it easier to recognize. For the search workflow, follow the <a class="text-accent-600 hover:text-accent-700" href="/guides/search-open-tabs-on-mac/">guide to searching open tabs on Mac</a>.
+            For more ways to do this, follow the <a class="text-accent-600 hover:text-accent-700" href="/guides/search-open-tabs-on-mac/">guide to searching open tabs on Mac</a>.
           </p>
         </div>
       </section>
@@ -130,20 +107,20 @@ const comparisonRows = [
       <section class="mx-auto mt-20 max-w-5xl">
         <h2 class="mb-8 text-3xl font-medium tracking-tight text-black font-display md:text-4xl">At a glance</h2>
         <div class="overflow-x-auto rounded-panel border border-gray-200">
-          <table class="w-full min-w-[760px] border-collapse text-left text-sm md:text-base">
+          <table class="w-full border-collapse text-left text-sm md:text-base">
             <thead class="border-b border-gray-300 text-black">
               <tr>
-                <th class="px-5 py-4 font-semibold">Feature</th>
-                <th class="bg-sky-50 px-5 py-4 font-semibold text-accent-700">TabTab</th>
-                <th class="px-5 py-4 font-semibold">AltTab</th>
+                <th class="px-3 py-4 md:px-5 font-semibold">Feature</th>
+                <th class="bg-sky-50 px-3 py-4 md:px-5 font-semibold text-accent-700">TabTab</th>
+                <th class="px-3 py-4 md:px-5 font-semibold">AltTab</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-200">
               {comparisonRows.map(([feature, tabtab, alttab]) => (
                 <tr class="align-top">
-                  <th class="px-5 py-4 font-semibold text-black">{feature}</th>
-                  <td class="bg-sky-50 px-5 py-4 font-medium text-gray-800">{tabtab}</td>
-                  <td class="px-5 py-4 text-gray-600">{alttab}</td>
+                  <th class="px-3 py-4 md:px-5 font-semibold text-black">{feature}</th>
+                  <td class="bg-sky-50 px-3 py-4 md:px-5 font-medium text-gray-800">{tabtab}</td>
+                  <td class="px-3 py-4 md:px-5 text-gray-600">{alttab}</td>
                 </tr>
               ))}
             </tbody>
@@ -155,9 +132,6 @@ const comparisonRows = [
             App icons, browser favicons, titles, and URLs help you recognize the right result in a compact list.
           </p>
           <p class="mt-3">
-            AltTab includes thumbnail, app icon, and title layouts.
-          </p>
-          <p class="mt-3">
             Use the keyboard or mouse to choose a TabTab result. Optional mouse activation opens TabTab when you move the cursor to the screen edge.
           </p>
         </div>
@@ -167,18 +141,12 @@ const comparisonRows = [
           <p class="mt-5">
             TabTab mirrors familiar macOS app-switcher shortcuts wherever possible, so it feels natural from the first use. It also supports multiple custom keyboard shortcuts, including one that opens search directly. Inside the switcher, familiar keyboard commands can minimize a window or close the selected window or tab without making you switch to it first.
           </p>
-          <p class="mt-3">
-            AltTab also lets you customize its shortcut, with up to nine in Pro, and has several window controls. TabTab keeps the setup straightforward and brings the same quick workflow to windows and individual tabs.
-          </p>
         </div>
 
         <div class="mx-auto mt-14 max-w-4xl text-lg leading-8 text-gray-600">
-          <h2 class="text-3xl font-medium tracking-tight text-black font-display md:text-4xl">Is TabTab worth paying for when AltTab is free?</h2>
+          <h2 class="text-3xl font-medium tracking-tight text-black font-display md:text-4xl">Try it with your own tabs</h2>
           <p class="mt-5">
-            If you only switch between windows, probably not. AltTab does that well for free. TabTab is worth it if you lose time hunting for tabs. It takes you to the exact tab, so you don't have to open the right window and then look through it.
-          </p>
-          <p class="mt-3">
-            You can use TabTab for {trialDays} days with no card or account, alongside AltTab if you like, and see which one you reach for. New to switching on a Mac? Start with <a class="text-accent-600 hover:text-accent-700" href="/guides/alt-tab-on-mac/">how to Alt-Tab on Mac</a>.
+            Use TabTab for {trialDays} days with no card or account, and see how much faster you get to the right one. New to switching on a Mac? Start with <a class="text-accent-600 hover:text-accent-700" href="/guides/alt-tab-on-mac/">how to Alt-Tab on Mac</a>.
           </p>
         </div>
 
@@ -186,7 +154,7 @@ const comparisonRows = [
       </section>
 
       <p class="mx-auto mt-8 max-w-4xl text-sm leading-6 text-gray-400">
-        Updated December 2026. AltTab prices are from its website. Sources: <a class="underline hover:text-black" href="/pricing/">TabTab pricing</a>, <a class="underline hover:text-black" href="/privacy/">TabTab privacy</a>, <a class="underline hover:text-black" href="https://alt-tab.app/vs/tabtab" target="_blank" rel="noopener noreferrer">AltTab comparison</a>, <a class="underline hover:text-black" href="https://alt-tab.app/features" target="_blank" rel="noopener noreferrer">AltTab features</a>, <a class="underline hover:text-black" href="https://alt-tab.app/pricing" target="_blank" rel="noopener noreferrer">AltTab pricing</a>, and <a class="underline hover:text-black" href="https://alt-tab.app/privacy" target="_blank" rel="noopener noreferrer">AltTab privacy</a>.
+        Updated December 2026.
       </p>
     </div>
   </article>
