@@ -2,6 +2,10 @@
 import { Image } from "astro:assets";
 import { supportedApps } from "../../data/supportedApps";
 
+// Most logos have a 10% empty margin; these don't, so they get one to match in size.
+// Tabs have more padding on the right than the left to make up for that margin.
+const fullBleedLogos = ["Cursor", "Visual Studio Code"];
+
 // Decorative tabs, blurred so nobody can read them. Rows repeat so they run past both edges of wide screens.
 const rows = [
   [
@@ -34,7 +38,7 @@ const rows = [
 ].map((row) => row.map(([name, title]) => {
   const app = supportedApps.find((app) => app.name === name);
   if (!app) throw new Error(`Unknown app: ${name}`);
-  return { title, logo: app.logo };
+  return { title, logo: app.logo, fullBleed: fullBleedLogos.includes(name) };
 }));
 ---
 <section class="overflow-hidden bg-black py-12 md:py-14">
@@ -60,8 +64,8 @@ const rows = [
       {rows.map((row, index) => (
         <div class:list={["flex gap-3 md:gap-4", index === 1 && "-translate-x-16"]}>
           {[...row, ...row].map((tab) => (
-            <div class="flex shrink-0 items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 md:px-5 md:py-4">
-              <Image src={tab.logo} alt="" width={28} densities={[1, 2]} format="webp" loading="lazy" class="h-7 w-7 rounded-[0.45rem] object-contain" />
+            <div class="tab flex shrink-0 items-center gap-2.5 bg-white/10 py-3 pr-[0.9375rem] pl-3 md:py-4 md:pr-[1.1875rem] md:pl-4">
+              <Image src={tab.logo} alt="" width={28} densities={[1, 2]} format="webp" loading="lazy" class:list={["h-7 w-7 object-contain", tab.fullBleed && "p-[2.8px] [clip-path:inset(3px_round_5.5px)]"]} />
               <span class="whitespace-nowrap font-medium text-white/80 blur-[6px]">{tab.title}</span>
             </div>
           ))}
@@ -70,3 +74,16 @@ const rows = [
     </div>
   </div>
 </section>
+
+<style>
+  .tab {
+    border-radius: 1rem;
+  }
+
+  @supports (corner-shape: squircle) {
+    .tab {
+      border-radius: 1.75rem;
+      corner-shape: squircle;
+    }
+  }
+</style>
