@@ -56,6 +56,12 @@ const resolvedStructuredData = structuredData ?? (Astro.url.pathname === "/" ? [
   url: new URL("/", siteUrl).href,
 }, softwareApplicationData] : undefined);
 ---
+<script is:inline>
+  // Runs before the page is drawn. iPads report themselves as Macs, but have a touch screen.
+  if (/iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (/^Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)) {
+    document.documentElement.dataset.phone = "";
+  }
+</script>
 <!-- Google tag (gtag.js) -->
 <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-P4PBQ5VZC9"></script>
 <script>

@@ -81,3 +81,9 @@
     outline-color: #fff;
   }
 }
+
+/* Phones and tablets get "Send to my Mac" in place of downloads (flag set in BaseHead). */
+html:not([data-phone]) .phone-only,
+html[data-phone] .mac-only {
+  display: none !important;
+}

@@ -35,7 +35,7 @@ export function rememberVisitSource() {
   } catch {} // Storage can be blocked; the checkout works without a source.
 }
 
-function savedVisitSource() {
+export function savedVisitSource() {
   try { return JSON.parse(localStorage.getItem(KEY) ?? "null"); } catch { return null; }
 }
 

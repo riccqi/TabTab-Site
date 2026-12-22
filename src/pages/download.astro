@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AppleLogo from "../components/AppleLogo.astro";
+import SendToMac from "../components/SendToMac.astro";
 import { downloadUrl, trialDays } from "../data/billing.mjs";
 
 const title = `Download TabTab for Mac | ${trialDays}-Day Free Trial`;
@@ -37,14 +38,16 @@ const steps = [
         Find and switch to any window or tab on your Mac.
       </p>
       <a
-        class="download-button mt-8 h-14 px-8 text-base md:text-lg"
+        class="mac-only download-button mt-8 h-14 px-8 text-base md:text-lg"
         href={downloadUrl}
         data-installer-link
       >
         <AppleLogo class="w-6 h-6 mr-2" />
         Download for Mac
       </a>
-      <p class="mt-4 text-sm text-gray-500">
+      <SendToMac location="download_page" class="download-button mt-8 h-14 px-8 text-lg" icon="w-5 h-5 mr-2.5" />
+      <p class="phone-only mt-3 text-sm text-gray-500">TabTab runs on macOS.</p>
+      <p class="mac-only mt-4 text-sm text-gray-500">
         Requires macOS 14 or later.
       </p>
     </div>

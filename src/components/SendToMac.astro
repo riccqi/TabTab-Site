@@ -1,0 +1,55 @@
+---
+/** Stands in for a download button on phones and tablets, where the installer can't run. */
+interface Props {
+  /** The button's place, for analytics. */
+  location: string;
+  class?: string;
+  icon?: string;
+}
+const { location, class: className, icon = "w-5 h-5 mr-2" } = Astro.props;
+---
+<button type="button" class:list={["phone-only", className]} data-send-to-mac={location}>
+  <svg viewBox="0 0 24 24" class:list={[icon, "shrink-0"]} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 15V3" /><path d="m7.5 7 4.5-4.5L16.5 7" /><path d="M7 11H5v10h14V11h-2" />
+  </svg>
+  <span data-send-label aria-live="polite">Send to my Mac</span>
+</button>
+<script>
+  import { savedVisitSource } from "../data/visit-source.mjs";
+
+  // Carries the phone visit's source, so a later visit on the Mac can be traced back to it.
+  const macLink = () => {
+    const url = new URL('/download/', 'https://tabtabapp.net');
+    url.searchParams.set('utm_source', 'send_to_mac');
+    url.searchParams.set('utm_medium', 'phone');
+    url.searchParams.set('utm_campaign', savedVisitSource()?.utm_source ?? 'direct');
+    return url.href;
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-send-to-mac]').forEach(button => {
+    const label = button.querySelector<HTMLElement>('[data-send-label]')!;
+    const track = (method: string) =>
+      // @ts-ignore
+      window.gtag?.('event', 'send_to_mac', { method, button_location: button.dataset.sendToMac });
+
+    const copyLink = async () => {
+      try {
+        await navigator.clipboard.writeText(macLink());
+        label.textContent = 'Link copied';
+        setTimeout(() => { label.textContent = 'Send to my Mac'; }, 2000);
+      } catch { window.prompt('Copy this link:', macLink()); }
+      track('copy');
+    };
+
+    button.addEventListener('click', async () => {
+      // Some apps' built-in browsers have no share sheet.
+      if (!navigator.share) return copyLink();
+      try {
+        await navigator.share({ title: 'TabTab for Mac', url: macLink() });
+        track('share');
+      } catch (error) {
+        if ((error as Error).name !== 'AbortError') copyLink();
+      }
+    });
+  });
+</script>

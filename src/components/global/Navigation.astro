@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import AppleLogo from "../AppleLogo.astro";
+import SendToMac from "../SendToMac.astro";
 import tabtabImage from "../../../public/tabtab-full.png";
 ---
 <section class="sticky top-0 z-50 border-b border-black/10 bg-white/75 backdrop-blur-xl backdrop-saturate-150">
@@ -65,8 +66,9 @@ import tabtabImage from "../../../public/tabtab-full.png";
             href="/press/">
             Press Kit
           </a>
+          <SendToMac location="navigation" class="download-button md:hidden px-5 py-2 mb-2 text-sm" icon="w-4 h-4 mr-1.5" />
           <a
-            class="download-button md:hidden px-5 py-2 mb-2 text-sm"
+            class="mac-only download-button md:hidden px-5 py-2 mb-2 text-sm"
             href="/download/"
             data-download-button="navigation">
             <AppleLogo class="w-4 h-4 mr-1.5" />
@@ -76,8 +78,9 @@ import tabtabImage from "../../../public/tabtab-full.png";
       </nav>
       <!-- Primary action (right aligned on desktop; in the menu on mobile) -->
       <div class="hidden md:flex items-center md:justify-self-end md:col-start-3">
+        <SendToMac location="navigation" class="download-button h-10 px-5 text-sm" icon="w-4 h-4 mr-1.5" />
         <a
-          class="download-button h-10 px-5 text-sm"
+          class="mac-only download-button h-10 px-5 text-sm"
           href="/download/"
           data-download-button="navigation"
         >
