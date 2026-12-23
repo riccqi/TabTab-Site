@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { billing, currency, downloadUrl, plans, planPriceSummary, trialDays } from "../data/billing.mjs";
+import { sale } from "../data/sale.mjs";
 
 interface Props {
   title?: string;
@@ -61,6 +62,11 @@ const resolvedStructuredData = structuredData ?? (Astro.url.pathname === "/" ? [
   if (/iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (/^Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)) {
     document.documentElement.dataset.phone = "";
   }
+</script>
+<script is:inline define:vars={{ startsAt: sale.startsAt, endsAt: sale.endsAt }}>
+  // Runs before the page is drawn, so the sale banner never shifts it.
+  const now = Date.now();
+  if (now >= startsAt && now < endsAt) document.documentElement.dataset.sale = "";
 </script>
 <!-- Google tag (gtag.js) -->
 <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-P4PBQ5VZC9"></script>

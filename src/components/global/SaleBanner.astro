@@ -1,0 +1,13 @@
+---
+// Shown on every page while the sale runs (see src/data/sale.mjs).
+import { sale } from "../../data/sale.mjs";
+---
+<a
+  href="/pricing/"
+  data-sale-banner
+  class="sale-gradient block px-5 py-2.5 text-center text-sm leading-5 text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+>
+  <strong class="font-bold">{sale.name}:</strong>{" "}
+  {sale.percent}% off your first month, first year or Lifetime.{" "}
+  <span class="whitespace-nowrap">Ends {sale.endsLabel}. <span aria-hidden="true">→</span></span>
+</a>

@@ -1,6 +1,7 @@
 // Unit checks for the billing rules in src/data/billing.mjs.
 import assert from "node:assert/strict";
 import { annualPerMonth, annualSavingPercent, billingConfig, checkoutUrl, defaultPlanId, macsPerPlan, plans, portalUrl, rolloutMode, trialDays, trialCheckoutUrl, trialPrices, trialOffer } from "../src/data/billing.mjs";
+import { sale, saleCheckoutUrl, salePrice } from "../src/data/sale.mjs";
 import { visitSource, withVisitSource } from "../src/data/visit-source.mjs";
 
 const link = id => `https://api.polar.sh/v1/checkout-links/polar_cl_${id}/redirect`;
@@ -25,6 +26,17 @@ const checks = [
       assert.equal(url.searchParams.get("utm_source"), "app");
       assert.equal(url.searchParams.get("custom_field_data.tabtab-email-updates-v1"), "true");
     }
+  }],
+  ["the sale takes 30% off every plan's first payment with its own code", () => {
+    assert.deepEqual(plans.map(plan => salePrice(plan.price)), ["3.49", "24.49", "62.99"]);
+    // The sale replaces the post-trial offer while it runs, so it must never cost more.
+    for (const plan of plans) assert.ok(Number(salePrice(plan.price)) <= Number(plan.trialPrice), plan.id);
+    assert.ok(sale.startsAt < sale.endsAt);
+    assert.equal(saleCheckoutUrl(null), null);
+    const url = new URL(withVisitSource(saleCheckoutUrl(checkoutUrl(link("Example123"))), { utm_source: "app" }));
+    assert.equal(url.searchParams.get("discount_code"), sale.code);
+    assert.equal(url.searchParams.get("utm_source"), "app");
+    assert.equal(url.searchParams.get("custom_field_data.tabtab-email-updates-v1"), "true");
   }],
   ["rollout defaults to preview and rejects unknown modes", () => {
     assert.equal(rolloutMode(undefined), "preview");

@@ -87,3 +87,13 @@ html:not([data-phone]) .phone-only,
 html[data-phone] .mac-only {
   display: none !important;
 }
+
+.sale-gradient {
+  background-color: #000;
+  background-image: linear-gradient(to bottom, #25354a, #000);
+}
+
+/* The sale banner shows only while the sale runs (flag set in BaseHead). */
+html:not([data-sale]) [data-sale-banner] {
+  display: none;
+}

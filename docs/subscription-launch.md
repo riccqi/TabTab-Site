@@ -58,3 +58,11 @@ To change the price, configure the corresponding discount in Polar and update
 the matching code and amount in `trialOffer` in `src/data/billing.mjs` together. Update the expected
 price in `scripts/validate-billing.mjs` and run `npm run verify`. To end the offer,
 publish with `enabled: false` and retire both codes in Polar.
+
+### Sales
+
+`src/data/sale.mjs` holds the current sale: its name, code, percentage and UTC window. The
+banner on every page and the pricing card show it only inside that window, and it replaces
+the post-trial offer while it runs. Polar's discount must have the same code, percentage
+and end time, and apply once. For the next sale, create the discount in Polar, then update
+`src/data/sale.mjs` and the expected prices in `scripts/validate-billing.mjs`.

@@ -3,6 +3,7 @@
 import CheckIcon from "../CheckIcon.astro";
 import ReviewWall from "../global/ReviewWall.astro";
 import { annualSavingPercent, billing, defaultPlanId, macsPerPlan, plans, trialOffer, trialPrices, trialCheckoutUrl } from "../../data/billing.mjs";
+import { sale, salePrice, saleCheckoutUrl } from "../../data/sale.mjs";
 
 const buttonBase = "inline-flex items-center justify-center w-full h-12 px-4 text-center font-medium transition duration-200 ease-in-out rounded-button focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black";
 ---
@@ -19,8 +20,16 @@ const buttonBase = "inline-flex items-center justify-center w-full h-12 px-4 tex
       <section
         aria-label="TabTab plans"
         x-data={`{
-          offer: ${trialOffer.enabled} && new URLSearchParams(window.location.search).get('offer') === '${trialOffer.token}',
+          trialOffer: ${trialOffer.enabled} && new URLSearchParams(window.location.search).get('offer') === '${trialOffer.token}',
           plan: '${defaultPlanId}',
+          now: Date.now(),
+          timer: null,
+          init() { this.timer = setInterval(() => this.now = Date.now(), 1000) },
+          destroy() { clearInterval(this.timer) },
+          get sale() { return this.now >= ${sale.startsAt} && this.now < ${sale.endsAt} },
+          // The sale is at least as good as the post-trial offer on every plan, so it wins.
+          get offer() { return this.trialOffer && !this.sale },
+          get discounted() { return this.sale || this.offer },
         }`}
         class="flex flex-col w-full max-w-md lg:max-w-lg p-6 md:p-10 rounded-panel border border-gray-200 bg-white text-base leading-6"
       >
@@ -36,6 +45,11 @@ const buttonBase = "inline-flex items-center justify-center w-full h-12 px-4 tex
           Thanks for trying TabTab. Get <strong>{trialOffer.subscriptionPercent}% off</strong> your first year or month, or Lifetime for <strong>${trialPrices.lifetime}</strong>.
           Your discount applies automatically at checkout.
         </p>
+
+        <div x-show="sale" style="display: none" class="mt-6 rounded-xl sale-gradient p-4 text-white">
+          <p class="font-bold">{sale.name}</p>
+          <p class="mt-1"><strong class="font-bold">{sale.percent}% off your first month, first year or Lifetime.</strong> Discount applied automatically with {sale.code}. Ends {sale.endsLabel}.</p>
+        </div>
 
         <fieldset class="mt-8">
           <legend class="sr-only">Billing option</legend>
@@ -62,20 +76,20 @@ const buttonBase = "inline-flex items-center justify-center w-full h-12 px-4 tex
           {plans.map(plan => (
             <div x-show={`plan === '${plan.id}'`} style={plan.id === defaultPlanId ? undefined : "display: none"}>
               <p class="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-display">
-                <del x-show="offer" style="display: none" class="text-base text-gray-500">${plan.price}</del>
+                <del x-show="discounted" style="display: none" class="text-base text-gray-500">${plan.price}</del>
                 <span class="text-3xl font-semibold tracking-tight text-black"
-                  x-text={`offer ? '$${plan.trialPrice}' : '$${plan.price}'`}
+                  x-text={`sale ? '$${salePrice(plan.price)}' : offer ? '$${plan.trialPrice}' : '$${plan.price}'`}
                 >${plan.price}</span>
-                <span x-show="!offer" class="text-base text-gray-600">{plan.unit}</span>
-                <span x-show="offer" style="display: none" class="text-base text-gray-600">
+                <span x-show="!discounted" class="text-base text-gray-600">{plan.unit}</span>
+                <span x-show="discounted" style="display: none" class="text-base text-gray-600">
                   {plan.id === "annual" ? "first year" : plan.id === "monthly" ? "first month" : "once"}
                 </span>
                 {plan.id === "annual" && (
-                  <span x-show="!offer" class="self-center rounded-full bg-sky-100 px-2.5 py-0.5 text-base font-medium text-sky-800">Saves about {annualSavingPercent}% vs monthly</span>
+                  <span x-show="!discounted" class="self-center rounded-full bg-sky-100 px-2.5 py-0.5 text-base font-medium text-sky-800">Saves about {annualSavingPercent}% vs monthly</span>
                 )}
               </p>
-              <p x-show="!offer" class="mt-2 text-base leading-6 text-gray-500">{plan.detail}</p>
-              <p x-show="offer" style="display: none" class="mt-2 text-base leading-6 text-gray-500">
+              <p x-show="!discounted" class="mt-2 text-base leading-6 text-gray-500">{plan.detail}</p>
+              <p x-show="discounted" style="display: none" class="mt-2 text-base leading-6 text-gray-500">
                 {plan.id === "lifetime" ? plan.detail : `Then $${plan.price}${plan.unit}. Renews until you cancel.`}
               </p>
             </div>
@@ -88,9 +102,7 @@ const buttonBase = "inline-flex items-center justify-center w-full h-12 px-4 tex
               <a
                 class:list={[buttonBase, "text-white bg-black border border-transparent hover:brightness-125"]}
                 href={billing.checkout[plan.id]}
-                x-bind:href={trialOffer.enabled
-                  ? `offer ? ${JSON.stringify(trialCheckoutUrl(plan.id, billing.checkout[plan.id]))} : ${JSON.stringify(billing.checkout[plan.id])}`
-                  : undefined}
+                x-bind:href={`sale ? ${JSON.stringify(saleCheckoutUrl(billing.checkout[plan.id]))} : offer ? ${JSON.stringify(trialCheckoutUrl(plan.id, billing.checkout[plan.id]))} : ${JSON.stringify(billing.checkout[plan.id])}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-checkout-link
