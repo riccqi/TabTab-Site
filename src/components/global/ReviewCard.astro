@@ -50,6 +50,7 @@ const avatarSize = compact ? "h-9 w-9 text-sm" : "h-11 w-11";
       ) : (
         review.name
       )}
+      {review.outlet && <span class:list={["block truncate font-sans font-normal text-gray-500", compact ? "text-xs" : "text-sm"]}>{review.outlet}</span>}
     </span>
     {review.source && (
       <img

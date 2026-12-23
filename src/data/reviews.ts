@@ -7,6 +7,8 @@ export const sourceIcons = {
 export type Review = {
   quote: string;
   name: string;
+  /** Publication the reviewer wrote it for. */
+  outlet?: string;
   href?: string;
   avatar?: string;
   source?: keyof typeof sourceIcons;
@@ -15,11 +17,25 @@ export type Review = {
 // Listed in display order; columns fill from the top.
 export const reviews: Review[] = [
   {
+    quote: "TabTab is a recent favorite.",
+    name: "David Pierce",
+    outlet: "The Verge",
+    avatar: "/avatars/the-verge.png",
+    href: "https://www.theverge.com/tech/806697/boox-palma-2-pro-chatgpt-atlas-galaxy-xr-installer",
+  },
+  {
     quote: "I tested it and was sold in minutes, just got myself a licence. macOs really needs a better window switcher, and this one is the best I've tried.",
     name: "Marcel Cruz",
     avatar: "/avatars/marcel-cruz.jpg",
     href: "https://www.producthunt.com/posts/tabtab-2",
     source: "producthunt",
+  },
+  {
+    quote: "…making the whole experience close to a native feature with handy shortcuts…",
+    name: "Pasquale Vittoriosi",
+    outlet: "Create with Swift",
+    avatar: "/outlets/create-with-swift.png",
+    href: "https://www.createwithswift.com/weekly-newsletter-issue-43/",
   },
   {
     quote: "This is a fantastic product, this is how Apple should have built the tab navigation!",
@@ -53,6 +69,13 @@ export const reviews: Review[] = [
     avatar: "/avatars/screencastsonline.jpg",
     href: "https://www.youtube.com/watch?v=w_Bk-eMUils",
     source: "youtube",
+  },
+  {
+    quote: "界面简洁且性能轻快，占用内存极低",
+    name: "ElijahLee",
+    outlet: "SSPAI",
+    avatar: "/outlets/sspai.png",
+    href: "https://sspai.com/post/105782",
   },
   {
     quote: "I'm so glad I paid for TabTab. This is smooth, visually pleasing, developer is more than reactive and listens to suggestions.",

@@ -1,7 +1,8 @@
 ---
-// Editorial coverage of TabTab; each links to the article itself.
+// Coverage of TabTab; each links to the article or launch page itself.
 const outlets = [
   { name: "The Verge", icon: "/outlets/the-verge.png", href: "https://www.theverge.com/tech/806697/boox-palma-2-pro-chatgpt-atlas-galaxy-xr-installer" },
+  { name: "Product Hunt", icon: "/outlets/product-hunt.svg", href: "https://www.producthunt.com/posts/tabtab-2" },
   { name: "MacStories", icon: "/outlets/macstories.png", href: "https://www.macstories.net/club/macstories-weekly-issue-445/" },
   { name: "MacGeneration", icon: "/outlets/macgeneration.png", href: "https://www.macg.co/logiciels/2024/11/tabtab-un-selecteur-dapps-et-donglets-pour-remplacer-celui-de-macos-147473" },
   { name: "ifun.de", icon: "/outlets/ifun.png", href: "https://www.ifun.de/tabtab-neue-mac-app-zur-fenster-und-tab-verwaltung-244530/" },
@@ -16,9 +17,9 @@ const outlets = [
     “This is how Apple should have built the tab navigation!” <span class="whitespace-nowrap">— Pablo Sanzo</span>
   </p>
   <p class="mt-8 text-center text-sm text-gray-500">Featured in</p>
-  <ul class="-mx-4 mt-4 grid grid-cols-[auto_auto] justify-center gap-x-4 gap-y-4 min-[360px]:gap-x-8 md:mx-0 md:grid-cols-[repeat(4,auto)] lg:gap-x-12">
+  <ul class="-mx-4 mt-4 grid grid-cols-[auto_auto] justify-center gap-x-4 gap-y-4 min-[360px]:gap-x-8 md:mx-auto md:flex md:max-w-2xl md:flex-wrap lg:max-w-4xl lg:gap-x-10">
     {outlets.map((outlet) => (
-      <li>
+      <li class="last:col-span-2 last:justify-self-center">
         <a href={outlet.href} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm font-semibold whitespace-nowrap text-gray-700 hover:text-black lg:text-base">
           <img src={outlet.icon} alt="" width="28" height="28" class="size-7 rounded-md" />
           {outlet.name}
